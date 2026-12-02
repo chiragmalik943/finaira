@@ -8316,6 +8316,320 @@
       white-space: nowrap;
     }
     .ks-toast.show { opacity: 1; }
+
+/* ═══════════════════════════════════════════════
+   FINAIRA CIRCLE — cross-firm collaboration & outsourcing
+   All selectors prefixed .cr- (except shared badges used in Task Triage)
+═══════════════════════════════════════════════ */
+.badge.outsourced {
+  background: rgba(143, 144, 218, .14);
+  color: #5E5FB8;
+  border: 1px solid rgba(143, 144, 218, .38);
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+.badge.outsourced svg { width: 10px; height: 10px; }
+.msg-src.circle {
+  background: rgba(143, 144, 218, .12);
+  color: #5E5FB8;
+  font-size: 11px;
+}
+.tt-client .cr-from { color: #5E5FB8; font-weight: 500; }
+.cr-mini-prog { display: flex; align-items: center; gap: 6px; margin-top: 5px; min-width: 96px; }
+.cr-mini-prog .prog-bar { flex: 1; height: 4px; }
+.cr-mini-prog span { font-size: 10px; color: var(--n500); font-weight: 600; min-width: 26px; text-align: right; }
+.k-card .cr-mini-prog { margin: 0 0 9px; }
+
+/* ── Screen scaffolding ── */
+#screen-circle { overflow: hidden; position: relative; }
+#screen-circle .dt-toolbar { flex-wrap: wrap; row-gap: 10px; }
+#screen-circle .dt-toolbar-title { flex: 1 1 280px; min-width: 0; }
+.cr-demo {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 6px 24px; background: #FFFBEB; border-bottom: 1px dashed #E8D48A;
+  font-size: 11px; color: var(--w600); flex-shrink: 0;
+}
+.cr-demo b { font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 10px; }
+.cr-demo select {
+  font: inherit; font-size: 12px; color: var(--n900); border: 1px solid var(--border);
+  background: var(--card); border-radius: var(--r-md); padding: 3px 8px; max-width: 420px; min-width: 300px;
+}
+.cr-demo label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; color: var(--n600); }
+.cr-demo button { font: inherit; font-size: 11px; color: var(--p600); background: none; border: none; cursor: pointer; font-weight: 600; padding: 2px 4px; }
+.cr-demo button:hover { text-decoration: underline; }
+.cr-demo .grow { flex: 1; }
+.cr-banner {
+  display: flex; align-items: center; gap: 10px; padding: 8px 24px; flex-shrink: 0;
+  background: rgba(143, 144, 218, .12); border-bottom: 1px solid rgba(143, 144, 218, .3);
+  font-size: 12px; color: #4B4C9E;
+}
+.cr-banner button { margin-left: auto; }
+.cr-tabs { display: flex; gap: 0; padding: 0 24px; border-bottom: 1px solid var(--border); background: var(--card); flex-shrink: 0; overflow-x: auto; }
+.cr-tab {
+  padding: 11px 14px; font-size: 13px; font-weight: 500; color: var(--n500); cursor: pointer; border: none; background: none;
+  border-bottom: 2px solid transparent; margin-bottom: -1px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  font-family: inherit; transition: all var(--dur-fast);
+}
+.cr-tab:hover { color: var(--n900); }
+.cr-tab.active { color: var(--p600); border-bottom-color: var(--p600); font-weight: 600; }
+.cr-tab .cr-count {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: var(--r-full);
+  background: var(--n50); color: var(--n500); border: 1px solid var(--border);
+}
+.cr-tab .cr-count.hot { background: var(--p600); color: #fff; border-color: var(--p600); }
+.cr-body { flex: 1; overflow-y: auto; padding: 20px 24px 72px; min-height: 0; }
+.cr-body.fit { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 68px; } /* clears the floating action button */
+.cr-body.fit > .cr-split { flex: 1; height: auto; min-height: 0; }
+.cr-bell { position: relative; }
+.cr-bell .cr-dot {
+  position: absolute; top: 3px; right: 3px; min-width: 14px; height: 14px; padding: 0 3px; border-radius: 7px;
+  background: var(--d400); color: #fff; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.cr-pop {
+  position: absolute; right: 24px; top: 52px; width: 360px; max-height: 420px; overflow-y: auto; z-index: 400;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl); box-shadow: var(--sh-lg);
+}
+.cr-pop-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 700; color: var(--n900); }
+.cr-pop-head button { font: inherit; font-size: 11px; font-weight: 600; color: var(--p600); background: none; border: none; cursor: pointer; }
+.cr-pop-item { padding: 10px 14px; border-bottom: 1px solid var(--n50); cursor: pointer; font-size: 12px; color: var(--n700); line-height: 1.45; }
+.cr-pop-item:hover { background: var(--n50); }
+.cr-pop-item.unread { background: var(--p50); }
+.cr-pop-item small { display: block; color: var(--n400); font-size: 10px; margin-top: 2px; }
+
+/* ── Opt-in / gate states ── */
+.cr-hero { max-width: 760px; margin: 18px auto 0; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--sh-md); overflow: hidden; }
+.cr-hero-top { padding: 28px 32px 8px; text-align: center; }
+.cr-hero-mark { width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; background: var(--p50); color: var(--p600); border: 1px solid var(--p100); }
+.cr-hero-mark svg { width: 28px; height: 28px; }
+.cr-hero h2 { font-size: 20px; font-weight: 700; color: var(--n900); margin-bottom: 6px; }
+.cr-hero p.sub { font-size: 13px; color: var(--n500); line-height: 1.55; max-width: 520px; margin: 0 auto; }
+.cr-hero-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 20px 32px 8px; }
+.cr-hero-col { border: 1px solid var(--border); border-radius: var(--r-xl); padding: 14px 16px; background: var(--page); }
+.cr-hero-col h4 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.cr-hero-col.yes h4 { color: var(--s600); }
+.cr-hero-col.no h4 { color: var(--d400); }
+.cr-hero-col h4 svg { width: 13px; height: 13px; }
+.cr-hero-col ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.cr-hero-col li { font-size: 12px; color: var(--n600); line-height: 1.4; padding-left: 14px; position: relative; }
+.cr-hero-col li::before { content: ''; position: absolute; left: 0; top: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--n200); }
+.cr-hero-foot { padding: 16px 32px 26px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.cr-check { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; color: var(--n600); max-width: 520px; line-height: 1.45; cursor: pointer; }
+.cr-check input { margin-top: 2px; accent-color: var(--p600); }
+.cr-lockcard { max-width: 520px; margin: 40px auto; text-align: center; padding: 32px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+.cr-lockcard .cr-hero-mark { background: var(--n50); color: var(--n400); border-color: var(--border); }
+.cr-lockcard h3 { font-size: 16px; font-weight: 700; color: var(--n900); margin-bottom: 6px; }
+.cr-lockcard p { font-size: 13px; color: var(--n500); line-height: 1.55; margin-bottom: 16px; }
+
+/* ── Toolbars / filters ── */
+.cr-filters { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.cr-filters .search-bar { width: 280px; }
+.cr-filters .search-bar input { border: none; outline: none; background: transparent; font: inherit; font-size: 13px; color: var(--n900); flex: 1; min-width: 0; }
+.cr-filters .search-bar svg { width: 14px; height: 14px; color: var(--n400); flex-shrink: 0; }
+.cr-sel { font-family: inherit; font-size: 13px; color: var(--n700); border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--card); padding: 8px 10px; outline: none; }
+.cr-sel:focus { border-color: var(--p600); }
+.cr-seg { display: inline-flex; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; background: var(--card); }
+.cr-seg button { font-family: inherit; font-size: 12px; font-weight: 500; color: var(--n500); border: none; background: none; padding: 8px 12px; cursor: pointer; border-right: 1px solid var(--border); }
+.cr-seg button:last-child { border-right: none; }
+.cr-seg button.active { background: var(--p50); color: var(--p600); font-weight: 600; }
+.cr-meta-line { font-size: 12px; color: var(--n400); margin-bottom: 12px; }
+.cr-section-h { font-size: 11px; font-weight: 700; color: var(--n400); text-transform: uppercase; letter-spacing: .07em; margin: 22px 0 10px; }
+.cr-section-h:first-child { margin-top: 0; }
+
+/* ── Cards ── */
+.cr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+.cr-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 16px; display: flex; flex-direction: column; gap: 10px;
+  box-shadow: var(--sh-sm); transition: box-shadow var(--dur-fast), transform var(--dur-fast);
+}
+.cr-card.click { cursor: pointer; }
+.cr-card.click:hover { box-shadow: var(--sh-md); transform: translateY(-1px); }
+.cr-card.dim { opacity: .62; background: var(--page); }
+.cr-card-head { display: flex; gap: 11px; align-items: flex-start; }
+.cr-av { border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; flex-shrink: 0; letter-spacing: .02em; }
+.cr-card-name { font-size: 14px; font-weight: 600; color: var(--n900); line-height: 1.3; }
+.cr-card-sub { font-size: 12px; color: var(--n500); margin-top: 1px; }
+.cr-card-firm { font-size: 12px; color: var(--n600); display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+.cr-card-firm svg { width: 12px; height: 12px; color: var(--n300); flex-shrink: 0; }
+.cr-headline { font-size: 12.5px; font-weight: 600; color: var(--p700); }
+.cr-bio { font-size: 12px; color: var(--n600); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.cr-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.cr-tag { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: var(--r-full); background: var(--n50); border: 1px solid var(--border); color: var(--n600); }
+.cr-tag.match { background: var(--p50); border-color: var(--p100); color: var(--p700); }
+.cr-tag .x { margin-left: 4px; cursor: pointer; color: var(--n400); }
+.cr-card-foot { display: flex; gap: 8px; align-items: center; margin-top: auto; padding-top: 4px; flex-wrap: wrap; }
+.cr-card-foot .grow { flex: 1; }
+.cr-btn-sm { font-size: 12px !important; padding: 6px 11px !important; }
+.cr-avail { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.cr-avail::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--n300); }
+.cr-avail.available { color: var(--s600); } .cr-avail.available::before { background: var(--s400); }
+.cr-avail.limited { color: var(--w600); } .cr-avail.limited::before { background: var(--w400); }
+.cr-avail.unavailable { color: var(--n400); }
+.cr-stat-row { display: flex; gap: 14px; font-size: 11px; color: var(--n500); flex-wrap: wrap; }
+.cr-stat-row b { color: var(--n800, var(--n700)); font-weight: 600; }
+.cr-kv { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--n600); }
+.cr-kv span { display: inline-flex; align-items: center; gap: 5px; }
+.cr-kv svg { width: 12px; height: 12px; color: var(--n400); }
+.cr-kv .danger { color: var(--d400); font-weight: 600; }
+.cr-kv .soon { color: var(--a500); font-weight: 600; }
+.cr-title { font-size: 14px; font-weight: 600; color: var(--n900); line-height: 1.35; }
+.cr-ribbon { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: var(--r-md); display: inline-flex; align-items: center; gap: 5px; }
+.cr-ribbon svg { width: 11px; height: 11px; }
+.cr-ribbon.taken { background: var(--n100); color: var(--n600); }
+.cr-ribbon.you { background: rgba(69, 192, 115, .14); color: var(--s600); }
+.cr-ribbon.wait { background: rgba(207, 172, 60, .14); color: var(--w600); }
+.cr-ribbon.info { background: var(--p50); color: var(--p700); }
+
+/* ── Tables ── */
+.cr-table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl); overflow: hidden; }
+.cr-table { width: 100%; border-collapse: collapse; }
+.cr-table th { text-align: left; font-size: 11px; font-weight: 600; color: var(--n400); text-transform: uppercase; letter-spacing: .05em; padding: 10px 14px; background: var(--n50); border-bottom: 1px solid var(--border); white-space: nowrap; }
+.cr-table td { padding: 11px 14px; border-bottom: 1px solid var(--n50); font-size: 13px; color: var(--n700); vertical-align: middle; }
+.cr-table tr:last-child td { border-bottom: none; }
+.cr-table tr.click { cursor: pointer; }
+.cr-table tr.click:hover td { background: var(--n50); }
+.cr-table tr.pending td { background: rgba(207, 172, 60, .06); }
+.cr-table tr.off td { opacity: .55; }
+.cr-person { display: flex; align-items: center; gap: 10px; }
+.cr-person .n { font-size: 13px; font-weight: 600; color: var(--n900); }
+.cr-person .s { font-size: 11px; color: var(--n400); }
+.cr-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.cr-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: var(--r-full); white-space: nowrap; }
+.cr-pill.ok { background: rgba(69, 192, 115, .12); color: var(--s600); }
+.cr-pill.warn { background: rgba(207, 172, 60, .14); color: var(--w600); }
+.cr-pill.bad { background: rgba(214, 114, 114, .12); color: var(--d400); }
+.cr-pill.off { background: var(--n100); color: var(--n500); }
+.cr-pill.blue { background: var(--p50); color: var(--p700); }
+.cr-pill.ind { background: rgba(143, 144, 218, .14); color: #5E5FB8; }
+
+/* ── Switch ── */
+.cr-switch { position: relative; width: 36px; height: 20px; flex-shrink: 0; display: inline-block; }
+.cr-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+.cr-switch i { position: absolute; inset: 0; border-radius: 10px; background: var(--n100); transition: background var(--dur-fast); cursor: pointer; }
+.cr-switch i::after { content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #fff; top: 2px; left: 2px; transition: transform var(--dur-fast); box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.cr-switch input:checked + i { background: var(--p600); }
+.cr-switch input:checked + i::after { transform: translateX(16px); }
+.cr-switch input:disabled + i { opacity: .5; cursor: not-allowed; }
+.cr-switch input:focus-visible + i { box-shadow: 0 0 0 3px rgba(25, 147, 136, .25); }
+
+/* ── KPI / info boxes ── */
+.cr-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.cr-kpi { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 14px 16px; }
+.cr-kpi .v { font-size: 24px; font-weight: 700; color: var(--n900); line-height: 1.1; }
+.cr-kpi .l { font-size: 11px; color: var(--n500); margin-top: 4px; }
+.cr-info { display: flex; gap: 10px; padding: 11px 14px; border-radius: var(--r-lg); background: var(--p50); border: 1px solid var(--p100); font-size: 12px; color: var(--p700); line-height: 1.5; }
+.cr-info svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; }
+.cr-info.warn { background: rgba(207, 172, 60, .08); border-color: rgba(207, 172, 60, .3); color: var(--w600); }
+.cr-info b { font-weight: 700; }
+.cr-empty { text-align: center; padding: 48px 20px; color: var(--n400); font-size: 13px; background: var(--card); border: 1px dashed var(--border); border-radius: var(--r-xl); }
+.cr-empty svg { width: 36px; height: 36px; opacity: .4; display: block; margin: 0 auto 10px; }
+.cr-empty b { display: block; color: var(--n600); font-size: 14px; margin-bottom: 4px; }
+
+/* ── Modal pieces (reuse .ct-modal shell) ── */
+#crModal .ct-modal { width: 640px; }
+#crModal .ct-modal.wide { width: 780px; }
+#crModal .ct-modal.narrow { width: 480px; }
+#crConfirm { z-index: 650; }
+#crConfirm .ct-modal { width: 460px; }
+#crModal { z-index: 600; }
+.cr-modal-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+.cr-aud { display: grid; gap: 8px; }
+.cr-aud label { display: flex; gap: 11px; align-items: flex-start; padding: 11px 13px; border: 1px solid var(--border); border-radius: var(--r-lg); cursor: pointer; background: var(--card); transition: all var(--dur-fast); }
+.cr-aud label:hover { border-color: var(--n200); }
+.cr-aud label.sel { border-color: var(--p600); background: var(--p50); box-shadow: 0 0 0 3px rgba(25, 147, 136, .07); }
+.cr-aud input { margin-top: 3px; accent-color: var(--p600); }
+.cr-aud .t { font-size: 13px; font-weight: 600; color: var(--n900); display: flex; align-items: center; gap: 6px; }
+.cr-aud .t svg { width: 14px; height: 14px; color: var(--p600); }
+.cr-aud .d { font-size: 12px; color: var(--n500); line-height: 1.45; margin-top: 2px; }
+.cr-pick { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--r-lg); max-height: 190px; overflow-y: auto; background: var(--card); }
+.cr-pick label { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--n50); cursor: pointer; font-size: 13px; color: var(--n700); }
+.cr-pick label:last-child { border-bottom: none; }
+.cr-pick label:hover { background: var(--n50); }
+.cr-pick input { accent-color: var(--p600); }
+.cr-pick .s { font-size: 11px; color: var(--n400); }
+.cr-files { display: flex; flex-direction: column; gap: 6px; }
+.cr-file { display: flex; align-items: center; gap: 10px; padding: 8px 11px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--card); font-size: 12px; color: var(--n700); }
+.cr-file svg { width: 15px; height: 15px; color: var(--n400); flex-shrink: 0; }
+.cr-file .nm { flex: 1; font-weight: 500; color: var(--n900); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cr-file .sz { color: var(--n400); font-size: 11px; }
+.cr-file.locked { background: var(--page); color: var(--n400); }
+.cr-file.locked .nm { color: var(--n500); }
+.cr-file button { border: none; background: none; cursor: pointer; color: var(--p600); font-size: 11px; font-weight: 600; font-family: inherit; display: inline-flex; align-items: center; gap: 4px; }
+.cr-file button.rm { color: var(--d400); }
+.cr-err { font-size: 11px; color: var(--d400); margin-top: 2px; }
+.cr-input-err { border-color: var(--d400) !important; }
+textarea.ct-input { resize: vertical; min-height: 72px; line-height: 1.5; }
+.cr-chipbox { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; border: 1px solid var(--border); background: var(--page); border-radius: var(--r-lg); padding: 6px 8px; }
+.cr-chipbox:focus-within { border-color: var(--p600); box-shadow: 0 0 0 3px rgba(25, 147, 136, .08); }
+.cr-chipbox input { border: none; outline: none; background: transparent; font: inherit; font-size: 13px; min-width: 120px; flex: 1; color: var(--n900); }
+.cr-interest { border: 1px solid var(--border); border-radius: var(--r-lg); padding: 12px; display: flex; flex-direction: column; gap: 8px; background: var(--card); }
+.cr-interest.sel { border-color: var(--s400); background: rgba(69, 192, 115, .05); }
+.cr-interest .note { font-size: 12px; color: var(--n600); line-height: 1.5; background: var(--page); border-radius: var(--r-md); padding: 8px 10px; }
+
+/* ── Chat ── */
+.cr-split { display: grid; grid-template-columns: 300px 1fr; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl); overflow: hidden; height: calc(100vh - 250px); min-height: 380px; }
+.cr-threads { border-right: 1px solid var(--border); overflow-y: auto; background: var(--page); }
+.cr-thread { display: flex; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); cursor: pointer; align-items: flex-start; }
+.cr-thread:hover { background: var(--n50); }
+.cr-thread.active { background: var(--card); box-shadow: inset 3px 0 0 var(--p600); }
+.cr-thread .n { font-size: 13px; font-weight: 600; color: var(--n900); display: flex; justify-content: space-between; gap: 6px; }
+.cr-thread .n small { font-weight: 400; color: var(--n400); font-size: 10px; white-space: nowrap; }
+.cr-thread .c { font-size: 11px; color: var(--p700); margin: 1px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cr-thread .p { font-size: 12px; color: var(--n500); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cr-thread .u { background: var(--p600); color: #fff; font-size: 10px; font-weight: 700; border-radius: 8px; padding: 0 6px; height: 16px; display: inline-flex; align-items: center; }
+.cr-chatpane { display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; }
+.cr-chat-head { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; flex-shrink: 0; background: var(--card); }
+.cr-chat-head .t { font-size: 13px; font-weight: 600; color: var(--n900); }
+.cr-chat-head .s { font-size: 11px; color: var(--n500); }
+.cr-msgs { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px; background: var(--page); min-height: 0; }
+.cr-msg { max-width: 76%; padding: 8px 12px; border-radius: 10px; font-size: 13px; line-height: 1.45; word-wrap: break-word; white-space: pre-wrap; }
+.cr-msg small { display: block; font-size: 10px; opacity: .65; margin-top: 3px; white-space: normal; }
+.cr-msg.them { align-self: flex-start; background: var(--card); border: 1px solid var(--border); color: var(--n800, var(--n700)); border-bottom-left-radius: 3px; }
+.cr-msg.me { align-self: flex-end; background: var(--p600); color: #fff; border-bottom-right-radius: 3px; }
+.cr-msg.sys { align-self: center; max-width: 90%; background: transparent; color: var(--n400); font-size: 11px; text-align: center; padding: 2px 8px; }
+.cr-compose { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border); background: var(--card); flex-shrink: 0; }
+.cr-compose textarea { flex: 1; resize: none; border: 1px solid var(--border); border-radius: var(--r-lg); padding: 8px 12px; font-family: inherit; font-size: 13px; outline: none; background: var(--page); height: 38px; color: var(--n900); }
+.cr-compose textarea:focus { border-color: var(--p600); }
+.cr-chat-inline { border: 1px solid var(--border); border-radius: var(--r-xl); overflow: hidden; height: 360px; background: var(--card); }
+.cr-typing { font-size: 11px; color: var(--n400); font-style: italic; padding: 0 16px 6px; background: var(--page); }
+
+/* ── Task screen extras ── */
+.cr-progress-card { border: 1px solid var(--border); border-radius: var(--r-xl); padding: 16px 18px; background: var(--card); }
+.cr-progress-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+.cr-progress-top .pct { font-size: 26px; font-weight: 700; color: var(--n900); line-height: 1; }
+.cr-progress-top .lbl { font-size: 12px; color: var(--n500); }
+.cr-bigbar { height: 9px; background: var(--n100); border-radius: var(--r-full); overflow: hidden; }
+.cr-bigbar i { display: block; height: 100%; border-radius: var(--r-full); background: linear-gradient(90deg, var(--p600), var(--s400)); transition: width .5s ease-out; }
+.cr-update-form { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); display: grid; gap: 10px; }
+.cr-update-form .row { display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: center; }
+.cr-update-form input[type=range] { width: 100%; accent-color: var(--p600); }
+.cr-timeline { display: flex; flex-direction: column; }
+.cr-tl { display: flex; gap: 12px; padding-bottom: 14px; position: relative; }
+.cr-tl::before { content: ''; position: absolute; left: 5px; top: 14px; bottom: 0; width: 1px; background: var(--border); }
+.cr-tl:last-child::before { display: none; }
+.cr-tl i { width: 11px; height: 11px; border-radius: 50%; background: var(--p600); margin-top: 3px; flex-shrink: 0; border: 2px solid var(--p100); box-sizing: content-box; width: 7px; height: 7px; }
+.cr-tl .t { font-size: 12.5px; color: var(--n700); line-height: 1.45; }
+.cr-tl .t b { color: var(--n900); font-weight: 600; }
+.cr-tl .w { font-size: 11px; color: var(--n400); margin-top: 1px; }
+.cr-boundary { border: 1px solid rgba(143, 144, 218, .4); background: rgba(143, 144, 218, .08); border-radius: var(--r-lg); padding: 12px 14px; font-size: 12px; color: #4B4C9E; line-height: 1.5; }
+.cr-boundary h5 { display: flex; align-items: center; gap: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; margin-bottom: 6px; color: #4B4C9E; }
+.cr-boundary h5 svg { width: 14px; height: 14px; }
+.cr-boundary ul { margin: 6px 0 0 16px; padding: 0; }
+.cr-boundary li { margin-bottom: 2px; }
+.cr-boundary.revoked { border-color: var(--border); background: var(--n50); color: var(--n500); }
+.cr-boundary.revoked h5 { color: var(--n500); }
+.cr-person-card { display: flex; gap: 10px; align-items: center; }
+.cr-person-card .n { font-size: 13px; font-weight: 600; color: var(--n900); }
+.cr-person-card .s { font-size: 11px; color: var(--n500); }
+
+@media (max-width: 900px) {
+  .cr-split { grid-template-columns: 1fr; height: auto; }
+  .cr-body.fit { display: block; overflow-y: auto; }
+  .cr-body.fit > .cr-split { height: auto; }
+  .cr-threads { max-height: 200px; border-right: none; border-bottom: 1px solid var(--border); }
+  .cr-hero-cols { grid-template-columns: 1fr; }
+  .cr-update-form .row { grid-template-columns: 1fr; }
+}
+
   </style>
 </head>
 
@@ -8442,6 +8756,14 @@
               <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
             </svg></span>
           <span class="nav-lbl">Finances</span>
+        </button>
+        <button class="nav-item" data-screen="circle" data-tip="Finaira Circle" onclick="nav('circle',this)">
+          <span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="12" r="6" />
+              <circle cx="15" cy="12" r="6" />
+            </svg></span>
+          <span class="nav-lbl">Circle</span>
+          <span class="nav-badge" id="crNavBadge" style="display:none;">0</span>
         </button>
         <div class="sb-section admin-only" style="margin-top:6px;">Admin</div>
         <button class="nav-item admin-only" data-screen="users" data-tip="Users" onclick="nav('users',this)">
@@ -13997,6 +14319,30 @@ Mehta Industries</textarea>
 
 
       <!-- ══ HELP ══ -->
+      <!-- ══ FINAIRA CIRCLE ══ -->
+      <div class="screen" id="screen-circle" style="overflow:hidden;">
+        <div class="dt-toolbar">
+          <div class="dt-toolbar-title">
+            <h1>Finaira Circle</h1>
+            <p>Find expertise, share workload and collaborate across firms — without leaving Finaira.</p>
+          </div>
+          <div class="dt-toolbar-controls" id="crToolbar"></div>
+        </div>
+        <div class="cr-demo" id="crDemo"></div>
+        <div class="cr-banner" id="crBanner" style="display:none;"></div>
+        <div class="cr-tabs" id="crTabs" role="tablist"></div>
+        <div class="cr-body" id="crBody"></div>
+        <div class="cr-pop" id="crPop" style="display:none;"></div>
+      </div>
+
+      <!-- ══ OUTSOURCED TASK DETAIL (Circle) ══ -->
+      <div class="screen" id="screen-crtask" style="overflow:hidden;">
+        <div class="detail-layout" style="flex:1;">
+          <div class="detail-main" id="crTaskMain"></div>
+          <div class="detail-side" id="crTaskSide"></div>
+        </div>
+      </div>
+
       <div class="screen" id="screen-help" style="overflow-y:auto;">
         <div style="padding:20px 24px 8px;border-bottom:1px solid var(--border);background:var(--card);flex-shrink:0;">
           <div style="font-size:18px;font-weight:700;color:var(--n900);">Help &amp; Support</div>
@@ -14940,6 +15286,30 @@ Mehta Industries</textarea>
   </div>
 
   <!-- KS Toast -->
+  <!-- ══ FINAIRA CIRCLE — shared modal + confirm dialog ══ -->
+  <div class="ct-modal-overlay hidden" id="crModal" onclick="Circle.closeModal(event)">
+    <div class="ct-modal" id="crModalBox" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="crModalTitle">
+      <div class="ct-modal-head">
+        <h2 id="crModalTitle"></h2>
+        <button class="modal-close" onclick="Circle.closeModal()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg></button>
+      </div>
+      <div class="cr-modal-body" id="crModalBody"></div>
+      <div class="ct-modal-foot" id="crModalFoot"></div>
+    </div>
+  </div>
+  <div class="ct-modal-overlay hidden" id="crConfirm" onclick="Circle.closeConfirm(event)">
+    <div class="ct-modal" onclick="event.stopPropagation()" role="alertdialog" aria-modal="true" aria-labelledby="crConfirmTitle">
+      <div class="ct-modal-head">
+        <h2 id="crConfirmTitle"></h2>
+      </div>
+      <div class="cr-modal-body" id="crConfirmBody"></div>
+      <div class="ct-modal-foot" id="crConfirmFoot"></div>
+    </div>
+  </div>
+
   <div class="ks-toast" id="ksTast"></div>
 
   <!-- ═══════════════════════════════════════════════
@@ -18702,6 +19072,26 @@ Mehta Industries`;
       }
 
       table._dtApply = applyDt;
+
+      // Finaira Circle: replace JS-managed rows (outsourced tasks) while keeping the active filters/sort
+      table._dtReplaceRows = function (pred, newRows) {
+        for (let i = origRows.length - 1; i >= 0; i--) if (pred(origRows[i])) origRows.splice(i, 1);
+        origRows.unshift(...newRows);
+        const escH = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+        ths.forEach(th => {
+          const key = th.dataset.key;
+          const list = th.querySelector('.dt-popover-list');
+          const popInput = th.querySelector('.dt-popover-input');
+          if (!list || !popInput) return;
+          const checked = new Set([...list.querySelectorAll('input:checked')].map(c => c.value));
+          const values = [...new Set(origRows.map(r => cellValue(r, key, 'filter')).filter(v => v))].sort();
+          if (values.length > 0 && values.length <= 10) {
+            list.innerHTML = values.map(v => '<label class="dt-popover-opt"><input type="checkbox" value="' + escH(v) + '"' + (checked.has(v) ? ' checked' : '') + '>' + escH(v) + '</label>').join('');
+            list.style.display = ''; popInput.style.display = 'none';
+          } else { list.style.display = 'none'; popInput.style.display = ''; }
+        });
+        applyDt();
+      };
     }
 
     function dtInitAll() {
@@ -18716,6 +19106,1739 @@ Mehta Industries`;
     }
 
     document.addEventListener('DOMContentLoaded', dtInitAll);
+
+
+    // ════════════════════════════════════════
+    // FINAIRA CIRCLE — cross-firm collaboration & outsourcing
+    // ════════════════════════════════════════
+    (function () {
+    'use strict';
+/* ───────────────────────── helpers ───────────────────────── */
+const KEY = 'finaira.circle.v1';
+const MY_FIRM = 'f1';
+const ROLE_TO_USER = { admin: 'u0', junior: 'u3', staff: 'u5' };
+const DAY = 864e5, HR = 36e5;
+const GRADS = [
+  'linear-gradient(135deg,#199388,#18776F)', 'linear-gradient(135deg,#B185DB,#916DCE)',
+  'linear-gradient(135deg,#D68852,#CB6936)', 'linear-gradient(135deg,#35ABBF,#2F8AA0)',
+  'linear-gradient(135deg,#8F90DA,#7576C2)', 'linear-gradient(135deg,#D67272,#C25555)',
+  'linear-gradient(135deg,#45C073,#2E9654)'
+];
+const CATS = ['GST', 'TDS', 'Income Tax', 'MCA', 'Audit', 'Transfer Pricing', 'FEMA', 'Notice', 'Labour', 'Other'];
+const CLIENTS = [
+  { code: 'MI', name: 'Mehta Industries', label: 'Manufacturing company · Maharashtra' },
+  { code: 'VT', name: 'Verma Textiles Pvt Ltd', label: 'Textile company · Punjab' },
+  { code: 'KP', name: 'Kapoor Pharma', label: 'Pharma company · Delhi NCR' },
+  { code: 'GS', name: 'Gupta & Sons', label: 'Family-owned trading business' },
+  { code: 'SE', name: 'Sharma Exports', label: 'Export-oriented business' },
+  { code: 'AT', name: 'Agarwal Traders', label: 'Retail trading firm' }
+];
+const ST = {
+  open: { label: 'Open', pill: null },
+  assigned: { label: 'Assigned', pill: 'ns', pillLabel: 'Not Started' },
+  in_progress: { label: 'In progress', pill: 'ip', pillLabel: 'In Progress' },
+  review: { label: 'Submitted for review', pill: 'dr', pillLabel: 'Draft Ready' },
+  completed: { label: 'Completed', pill: 'dn', pillLabel: 'Completed' },
+  closed: { label: 'Closed', pill: 'dn', pillLabel: 'Completed' },
+  withdrawn: { label: 'Withdrawn', pill: null }
+};
+const LIVE = ['assigned', 'in_progress', 'review', 'completed']; // assignee still has scoped access
+const WORKING = ['assigned', 'in_progress', 'review'];
+const PRIO = { Critical: 4, High: 3, Medium: 2, Low: 1 };
+const PRIO_CLS = { Critical: 'c', High: 'h', Medium: 'm', Low: 'l' };
+
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rupee = n => '₹' + Number(n).toLocaleString('en-IN');
+const isoOf = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const isoIn = n => isoOf(new Date(Date.now() + n * DAY));
+const dstr = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+const daysLeft = iso => Math.ceil((new Date(iso + 'T23:59:59') - Date.now()) / DAY);
+const ago = t => {
+  const m = Math.max(0, Math.round((Date.now() - t) / 6e4));
+  if (m < 1) return 'just now';
+  if (m < 60) return m + 'm ago';
+  const h = Math.round(m / 60);
+  if (h < 24) return h + 'h ago';
+  return Math.round(h / 24) + 'd ago';
+};
+const dtime = t => new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const fmtSize = b => b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+function dueInfo(iso) {
+  const d = daysLeft(iso);
+  const text = d < 0 ? dstr(iso) + ' · ' + Math.abs(d) + 'd overdue' : d === 0 ? dstr(iso) + ' · today' : dstr(iso) + ' · ' + d + 'd left';
+  const cls = d <= 7 ? 'overdue' : d <= 14 ? 'soon' : '';
+  return { text, cls, d };
+}
+
+const P = {
+  search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+  plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+  check: '<polyline points="20 6 9 17 4 12"/>',
+  x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  users: '<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>',
+  user: '<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>',
+  send: '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+  clip: '<path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>',
+  download: '<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+  upload: '<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  bell: '<path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+  msg: '<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>',
+  building: '<path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><line x1="9" y1="9" x2="9" y2="9.01"/><line x1="9" y1="13" x2="9" y2="13.01"/><line x1="9" y1="17" x2="9" y2="17.01"/>',
+  ban: '<circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>',
+  trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/>',
+  edit: '<path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+  refresh: '<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/>',
+  file: '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/>',
+  arrow: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+  logo: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
+  star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+  eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+};
+const ico = (n, s) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' + (s ? ' style="width:' + s + 'px;height:' + s + 'px"' : '') + '>' + P[n] + '</svg>';
+
+/* ───────────────────────── seed data ───────────────────────── */
+function seed() {
+  const t0 = Date.now(), H = n => t0 - n * HR;
+  const firms = [
+    { id: 'f1', name: 'Sharma & Associates CA LLP', city: 'New Delhi', enrolled: false, adminId: 'u0' },
+    { id: 'f2', name: 'Desai & Co.', city: 'Ahmedabad', enrolled: true, adminId: 'm2a', enrolledAt: H(24 * 92) },
+    { id: 'f3', name: 'Iyer Kapoor & Associates', city: 'Chennai', enrolled: true, adminId: 'm3a', enrolledAt: H(24 * 80) },
+    { id: 'f4', name: 'Nair Tax Advisors', city: 'Kochi', enrolled: true, adminId: 'm4a', enrolledAt: H(24 * 71) },
+    { id: 'f5', name: 'Bose & Bhatt LLP', city: 'Kolkata', enrolled: true, adminId: 'm5a', enrolledAt: H(24 * 58) },
+    { id: 'f6', name: 'Reddy Compliance Partners', city: 'Hyderabad', enrolled: true, adminId: 'm6a', enrolledAt: H(24 * 33) },
+    { id: 'f7', name: 'Joshi Mehra & Co.', city: 'Pune', enrolled: false, adminId: 'm7a' }
+  ];
+  const M = (id, firmId, name, designation, circleRole, g, access, headline, bio, skills, exp, avail, tasksDone, resp) => ({
+    id, firmId, name, ini: name.split(' ').map(w => w[0]).slice(0, 2).join(''), designation, circleRole, g, access, status: 'active',
+    profile: { headline, bio, skills, exp, avail, published: access, tasksDone, respHours: resp, joined: access ? H(24 * 30) : null }
+  });
+  const members = [
+    M('u0', 'f1', 'Rajesh Khanna', 'Managing Partner', 'admin', 0, false, 'GST advisory, tax audit & litigation support', 'Managing Partner at Sharma & Associates with 18 years in indirect tax and assessment representation. Handles GST audits, SCN replies and appellate work for mid-size manufacturers and traders.', ['GST Advisory', 'Tax Audit', 'Notice Response', 'Appeals'], 18, 'limited', 0, 4),
+    M('u1', 'f1', 'Priya Kumar', 'Associate CA', 'member', 5, false, 'TDS/TCS compliance & Income-tax return review', 'Associate CA focused on TDS/TCS returns, correction statements and ITR review for corporate and individual clients.', ['TDS/TCS', 'Income Tax', 'Form 26AS'], 6, 'available', 0, 3),
+    M('u2', 'f1', 'Amit Sharma', 'Associate CA', 'member', 2, false, 'GST returns & ROC filings', 'Handles periodic GST returns and annual ROC / MCA filings for private limited companies and LLPs.', ['GST Returns', 'ROC Filings', 'Company Law'], 5, 'available', 0, 4),
+    M('u3', 'f1', 'Neha Rao', 'Associate CA', 'member', 3, false, 'GST reconciliation & audit support', 'Specialises in GSTR-2B / books reconciliation, ITC mismatch resolution and audit fieldwork support.', ['GST Reconciliation', 'Audit', 'MIS Reporting'], 4, 'available', 0, 5),
+    M('u4', 'f1', 'Suresh Singh', 'Associate CA', 'member', 1, false, 'ITR filing & tax planning for individuals', 'Individual and HNI tax planning, capital-gains computation and ITR filing.', ['ITR Filing', 'Tax Planning', 'Capital Gains'], 5, 'limited', 0, 6),
+    M('u5', 'f1', 'Meena Tiwari', 'Accounts Staff', 'member', 6, false, 'Bookkeeping & payroll processing', 'Day-to-day bookkeeping, payroll processing and statutory payment follow-ups.', ['Bookkeeping', 'Payroll', 'Tally'], 7, 'available', 0, 8),
+    M('u6', 'f1', 'Savita Verma', 'Accounts Staff', 'member', 4, false, 'Accounts finalisation & MIS', 'Accounts finalisation, trial balance clean-up and monthly MIS for SME clients.', ['Accounts Finalisation', 'MIS Reporting', 'Tally'], 3, 'available', 0, 8),
+
+    M('m2a', 'f2', 'Anita Desai', 'Managing Partner', 'admin', 1, true, 'GST litigation, appeals & SCN replies', 'Two decades representing taxpayers before GST adjudicating and appellate authorities. Drafts appeals, advance-ruling applications and detailed SCN replies.', ['GST Litigation', 'Appeals', 'Notice Response', 'Advance Ruling'], 21, 'limited', 14, 3),
+    M('m2b', 'f2', 'Karan Desai', 'Senior Associate', 'member', 2, true, 'Statutory & internal audit', 'Leads statutory and internal audit assignments for manufacturing and services companies, with strong Ind AS exposure.', ['Statutory Audit', 'Internal Audit', 'Ind AS'], 8, 'available', 6, 5),
+    M('m3a', 'f3', 'Venkat Iyer', 'Partner', 'admin', 3, true, 'Transfer pricing, FEMA & international tax', 'Advises Indian subsidiaries and multinationals on transfer pricing documentation, FEMA compliance and cross-border structuring.', ['Transfer Pricing', 'FEMA', 'International Tax', 'DTAA'], 17, 'available', 9, 6),
+    M('m3b', 'f3', 'Lakshmi Kapoor', 'Senior Associate', 'member', 4, true, 'Income-tax assessments & ITR review', 'Handles scrutiny assessments, rectifications and review of complex individual and corporate returns.', ['Income Tax', 'Assessments', 'ITR Review', 'Capital Gains'], 9, 'available', 11, 2),
+    M('m4a', 'f4', 'Rohit Nair', 'Managing Partner', 'admin', 5, true, 'GST compliance, e-invoicing & reconciliations', 'Runs a GST-focused practice. Regularly takes on ITC reconciliations, GSTR-9/9C preparation and e-invoicing roll-outs.', ['GST Compliance', 'GST Reconciliation', 'E-invoicing', 'GSTR-9'], 15, 'limited', 22, 2),
+    M('m4b', 'f4', 'Divya Menon', 'Associate', 'member', 6, true, 'TDS/TCS returns & corrections', 'Prepares and files TDS/TCS returns and correction statements; quick turnaround on notices from TRACES.', ['TDS/TCS', 'Corrections', 'Form 26Q', 'Form 27Q'], 5, 'available', 17, 4),
+    M('m5a', 'f5', 'Sourav Bose', 'Partner', 'admin', 0, true, 'Statutory audit & Ind AS reporting', 'Statutory auditor for listed and large unlisted companies. Also supports due-diligence and IPO-readiness reviews.', ['Statutory Audit', 'Ind AS', 'Audit', 'Due Diligence'], 20, 'unavailable', 8, 12),
+    M('m5b', 'f5', 'Ritu Bhatt', 'Manager', 'member', 1, true, 'ROC / MCA, company law & secretarial', 'Manages annual ROC compliance, secretarial audits and LLP filings for groups with multiple entities.', ['ROC Filings', 'Company Law', 'Secretarial', 'LLP'], 10, 'available', 13, 3),
+    M('m6a', 'f6', 'Srinivas Reddy', 'Managing Partner', 'admin', 2, true, 'Tax audit (3CD), startups & ESOP advisory', 'Tax audits, startup compliance and ESOP taxation advisory for venture-funded companies.', ['Tax Audit', 'Startups', 'ESOP', 'Income Tax'], 16, 'limited', 7, 8),
+    M('m6b', 'f6', 'Pooja Reddy', 'Associate', 'member', 3, true, 'Payroll & labour-law compliance', 'Payroll compliance reviews covering PF, ESI, PT and the labour codes for 50–500 employee establishments.', ['Payroll', 'PF / ESI', 'Labour Law', 'Professional Tax'], 6, 'available', 10, 4),
+    M('m7a', 'f7', 'Nitin Joshi', 'Partner', 'admin', 4, false, 'GST & VAT advisory', 'Indirect-tax advisory for SMEs.', ['GST Advisory', 'VAT'], 12, 'available', 0, 6)
+  ];
+  const A = (name, size) => ({ id: 'A' + Math.random().toString(36).slice(2, 8), name, size });
+  const base = o => Object.assign({ recipients: {}, interests: [], assignedTo: null, assignedAt: null, status: 'open', progress: 0, taskId: null, log: [], deliverables: [], closedAt: null, clientId: null, completedAt: null }, o);
+  const reqs = [
+    base({ id: 'R-101', title: 'Appeal drafting — GST demand order (FY 2018-19)', cat: 'Notice', priority: 'High', audience: 'public', postedBy: 'm2a', firmId: 'f2', createdAt: H(5),
+      desc: 'We need a senior professional to draft the first-appeal memorandum (Form GST APL-01) against an order confirming a ₹4.2 Cr demand. The SCN reply is already filed; focus is on grounds of appeal, limitation and pre-deposit computation. Expect about two review rounds before filing.',
+      skills: ['GST Litigation', 'Appeals'], deadline: isoIn(9), fee: { mode: 'fixed', amount: 35000 }, clientLabel: 'Mid-size trading company · Gujarat',
+      attachments: [A('Demand_Order_DRC-07.pdf', 1258291), A('SCN_Reply_Draft_v1.docx', 88064)],
+      interests: [{ memberId: 'm4a', note: 'Handled 20+ first appeals before the Kerala and Gujarat appellate authorities. Can share a draft within 4 days.', quote: 32000, at: H(2), status: 'pending' }],
+      log: [{ at: H(5), who: 'Anita Desai', type: 'posted', text: 'Posted to the public Circle board' }, { at: H(2), who: 'Rohit Nair', type: 'interest', text: 'Rohit Nair expressed interest' }] }),
+    base({ id: 'R-102', title: 'Transfer pricing documentation + Form 3CEB — IT services AE', cat: 'Transfer Pricing', priority: 'Medium', audience: 'public', postedBy: 'm3a', firmId: 'f3', createdAt: H(27),
+      desc: 'Prepare the FY 2024-25 local file and benchmarking study, and finalise Form 3CEB for an Indian IT-services subsidiary with two associated-enterprise transactions (software development services, intra-group loan). Database access for benchmarking is available on our side.',
+      skills: ['Transfer Pricing', 'International Tax'], deadline: isoIn(16), fee: { mode: 'quote' }, clientLabel: 'Captive IT-services subsidiary · Tamil Nadu',
+      attachments: [A('Intercompany_Agreements.zip', 5033165), A('FY25_Trial_Balance.xlsx', 327680)],
+      log: [{ at: H(27), who: 'Venkat Iyer', type: 'posted', text: 'Posted to the public Circle board' }] }),
+    base({ id: 'R-103', title: 'TDS 26Q correction filing — Q1 to Q3 FY 2025-26', cat: 'TDS', priority: 'High', audience: 'public', postedBy: 'm4a', firmId: 'f4', createdAt: H(9),
+      desc: 'Three quarters of 26Q returns need correction statements (challan mismatches and PAN errors flagged on TRACES). Roughly 140 deductee records in total. Provide corrected FVU files and a short reconciliation note.',
+      skills: ['TDS/TCS', 'Corrections'], deadline: isoIn(6), fee: { mode: 'fixed', amount: 18000 }, clientLabel: 'Hospitality group · Kerala',
+      attachments: [A('TRACES_Default_Summary.pdf', 412672), A('Deductee_Master.xlsx', 204800)],
+      log: [{ at: H(9), who: 'Rohit Nair', type: 'posted', text: 'Posted to the public Circle board' }] }),
+    base({ id: 'R-104', title: 'Statutory audit support — manufacturing client (Ind AS)', cat: 'Audit', priority: 'High', audience: 'circle', postedBy: 'm5a', firmId: 'f5', createdAt: H(3),
+      desc: 'Need a team member for 8–10 days of fieldwork support on a mid-size manufacturing client: inventory and fixed-asset testing, related-party review and drafting of Ind AS disclosures. Working papers follow our template; review is by our partner.',
+      skills: ['Statutory Audit', 'Ind AS'], deadline: isoIn(21), fee: { mode: 'fixed', amount: 85000 }, clientLabel: 'Auto-components manufacturer · West Bengal',
+      recipients: { u0: 'pending', m3b: 'pending', m6a: 'pending', m2a: 'pending' },
+      attachments: [A('Audit_Plan_FY26.pdf', 733184), A('Prior_Year_Findings.xlsx', 151552)],
+      log: [{ at: H(3), who: 'Sourav Bose', type: 'posted', text: 'Shared with 4 members of My Circle' }] }),
+    base({ id: 'R-105', title: 'ROC annual filing — AOC-4 & MGT-7 for 3 group entities', cat: 'MCA', priority: 'Medium', audience: 'selected', postedBy: 'm5b', firmId: 'f5', createdAt: H(6),
+      desc: 'Prepare and file AOC-4 and MGT-7 for three group companies for FY 2024-25. Financials are finalised and board-approved; we need XBRL conversion, DSC-based filing and SRNs returned for each entity.',
+      skills: ['ROC Filings', 'Company Law'], deadline: isoIn(11), fee: { mode: 'fixed', amount: 24000 }, clientLabel: 'Real-estate holding group · Kolkata',
+      recipients: { u0: 'pending', m4a: 'pending' },
+      attachments: [A('Board_Approved_FS_Bundle.pdf', 2411724)],
+      log: [{ at: H(6), who: 'Ritu Bhatt', type: 'posted', text: 'Shared privately with 2 members' }] }),
+    base({ id: 'R-106', title: 'GST ITC reconciliation — GSTR-2B vs books (FY 2024-25)', cat: 'GST', priority: 'High', audience: 'selected', postedBy: 'm2a', firmId: 'f2', createdAt: H(96),
+      desc: 'Reconcile GSTR-2B with the purchase register for FY 2024-25, list ineligible and unmatched ITC, and prepare a vendor-wise follow-up sheet. Output: reconciliation workbook plus a one-page summary of exposure.',
+      skills: ['GST Reconciliation', 'ITC'], deadline: isoIn(5), fee: { mode: 'fixed', amount: 28000 }, clientLabel: 'Pharma distributor · Gujarat',
+      recipients: { m4a: 'accepted', m3a: 'unavailable' }, assignedTo: 'm4a', assignedAt: H(90), status: 'in_progress', progress: 60, taskId: 'CR-0412',
+      attachments: [A('GSTR2B_FY25.xlsx', 2202009), A('Purchase_Register.xlsx', 1468006)],
+      log: [{ at: H(96), who: 'Anita Desai', type: 'posted', text: 'Shared privately with 2 members' }, { at: H(90), who: 'Rohit Nair', type: 'assigned', text: 'Rohit Nair accepted the task' }, { at: H(40), who: 'Rohit Nair', type: 'progress', text: 'Status → In progress · 35% — Matched April–September, mismatches isolated for review' }, { at: H(10), who: 'Rohit Nair', type: 'progress', text: 'Progress 60% — October–January matched; vendor follow-up sheet underway' }] }),
+    base({ id: 'R-107', title: 'Payroll compliance review — PF / ESI / PT (120 employees)', cat: 'Labour', priority: 'Medium', audience: 'public', postedBy: 'm3a', firmId: 'f3', createdAt: H(240),
+      desc: 'Review PF, ESI and professional-tax compliance for a 120-employee services company for the last 12 months and report gaps with penalty exposure.',
+      skills: ['Payroll', 'Labour Law'], deadline: isoIn(-2), fee: { mode: 'fixed', amount: 22000 }, clientLabel: 'Services company · Tamil Nadu',
+      assignedTo: 'm6b', assignedAt: H(220), status: 'completed', progress: 100, taskId: 'CR-0409', completedAt: H(20),
+      attachments: [A('Payroll_Registers_12M.xlsx', 1782579)], deliverables: [{ name: 'Compliance_Review_Report.pdf', size: 655360, by: 'm6b', at: H(20) }],
+      log: [{ at: H(240), who: 'Venkat Iyer', type: 'posted', text: 'Posted to the public Circle board' }, { at: H(220), who: 'Venkat Iyer', type: 'assigned', text: 'Assigned to Pooja Reddy' }, { at: H(20), who: 'Pooja Reddy', type: 'progress', text: 'Marked as completed · deliverable uploaded' }] }),
+    base({ id: 'R-108', title: 'ITR review — 5 director returns (AY 2025-26)', cat: 'Income Tax', priority: 'Low', audience: 'selected', postedBy: 'm6a', firmId: 'f6', createdAt: H(600),
+      desc: 'Second-level review of five director ITRs before filing; check capital-gains schedules and foreign-asset disclosures.',
+      skills: ['Income Tax', 'ITR Review'], deadline: isoIn(-20), fee: { mode: 'fixed', amount: 15000 }, clientLabel: 'Private limited company directors',
+      recipients: { m3b: 'accepted' }, assignedTo: 'm3b', assignedAt: H(580), status: 'closed', progress: 100, taskId: 'CR-0398', completedAt: H(500), closedAt: H(480),
+      attachments: [], log: [{ at: H(580), who: 'Lakshmi Kapoor', type: 'assigned', text: 'Lakshmi Kapoor accepted the task' }, { at: H(480), who: 'Srinivas Reddy', type: 'closed', text: 'Task confirmed and closed' }] })
+  ];
+  const sys = (t, text) => ({ id: 'seed' + Math.random().toString(36).slice(2, 7), from: null, text, at: t, sys: true });
+  const tm = (t, from, text) => ({ id: 'seed' + Math.random().toString(36).slice(2, 7), from, text, at: t });
+  const threads = [
+    { id: 'T1', reqId: 'R-106', a: 'm2a', b: 'm4a', read: { m2a: 4, m4a: 4 }, msgs: [
+      sys(H(90), 'Task assigned to Rohit Nair. This chat is linked to CR-0412.'),
+      tm(H(89), 'm4a', 'Thanks Anita — received the files. Starting with the April–September window.'),
+      tm(H(41), 'm2a', 'Great. Please flag any vendor with more than ₹2L unmatched ITC separately.'),
+      tm(H(40), 'm4a', 'Will do. Three vendors cross that threshold so far; details in the next update.')] },
+    { id: 'T2', reqId: 'R-107', a: 'm3a', b: 'm6b', read: { m3a: 2, m6b: 2 }, msgs: [
+      sys(H(220), 'Task assigned to Pooja Reddy. This chat is linked to CR-0409.'),
+      tm(H(21), 'm6b', 'Report uploaded. PF wage-ceiling treatment is explained on page 6.')] }
+  ];
+  return {
+    v: 1, sim: true, actorId: 'me', seq: { req: 108, task: 412, thread: 2, msg: 100, notif: 10, audit: 20, att: 100, acc: 0 },
+    firms, members, reqs, threads,
+    myCircle: {
+      u0: [{ id: 'm2a', via: 'worked', n: 3, addedAt: H(24 * 40) }, { id: 'm4a', via: 'worked', n: 2, addedAt: H(24 * 25) }],
+      m2a: [{ id: 'u0', via: 'worked', n: 3, addedAt: H(24 * 40) }, { id: 'm4a', via: 'worked', n: 4, addedAt: H(24 * 60) }, { id: 'm3a', via: 'connected', n: 0, addedAt: H(24 * 30) }],
+      m4a: [{ id: 'm2a', via: 'worked', n: 4, addedAt: H(24 * 60) }, { id: 'u0', via: 'worked', n: 2, addedAt: H(24 * 25) }],
+      m3a: [{ id: 'm2a', via: 'connected', n: 0, addedAt: H(24 * 30) }, { id: 'm6b', via: 'worked', n: 1, addedAt: H(24 * 10) }],
+      m5a: [{ id: 'u0', via: 'connected', n: 0, addedAt: H(24 * 5) }, { id: 'm3b', via: 'worked', n: 2, addedAt: H(24 * 50) }, { id: 'm6a', via: 'connected', n: 0, addedAt: H(24 * 20) }, { id: 'm2a', via: 'connected', n: 0, addedAt: H(24 * 20) }],
+      m5b: [{ id: 'm4a', via: 'worked', n: 1, addedAt: H(24 * 15) }, { id: 'u0', via: 'connected', n: 0, addedAt: H(24 * 5) }],
+      m6a: [{ id: 'm3b', via: 'worked', n: 1, addedAt: H(24 * 45) }]
+    },
+    notifs: [
+      { id: 'N1', to: 'u0', text: 'Sourav Bose shared “Statutory audit support — manufacturing client (Ind AS)” with you', at: H(3), read: false, go: { type: 'req', id: 'R-104' } },
+      { id: 'N2', to: 'u0', text: 'Ritu Bhatt shared “ROC annual filing — AOC-4 & MGT-7 for 3 group entities” with you', at: H(6), read: false, go: { type: 'req', id: 'R-105' } },
+      { id: 'N3', to: 'm2a', text: 'Rohit Nair expressed interest in “Appeal drafting — GST demand order”', at: H(2), read: false, go: { type: 'req', id: 'R-101' } }
+    ],
+    accessReqs: [],
+    audit: [
+      { id: 'L1', at: H(24 * 33), who: 'Srinivas Reddy', text: 'Enrolled Reddy Compliance Partners in Finaira Circle' },
+      { id: 'L2', at: H(24 * 58), who: 'Sourav Bose', text: 'Enrolled Bose & Bhatt LLP in Finaira Circle' },
+      { id: 'L3', at: H(24 * 71), who: 'Rohit Nair', text: 'Enrolled Nair Tax Advisors in Finaira Circle' },
+      { id: 'L4', at: H(24 * 80), who: 'Venkat Iyer', text: 'Enrolled Iyer Kapoor & Associates in Finaira Circle' },
+      { id: 'L5', at: H(24 * 92), who: 'Anita Desai', text: 'Enrolled Desai & Co. in Finaira Circle' }
+    ]
+  };
+}
+
+/* ───────────────────────── state ───────────────────────── */
+let S = load() || seed();
+function load() {
+  try {
+    const j = localStorage.getItem(KEY);
+    if (!j) return null;
+    const o = JSON.parse(j);
+    return o && o.v === 1 && Array.isArray(o.members) ? o : null;
+  } catch (e) { return null; }
+}
+const ui = {
+  tab: null, dir: { q: '', skill: '', avail: '', firm: '' }, board: { seg: 'all', q: '', cat: '' }, posts: { seg: 'all' },
+  sa: { q: '', firm: '', status: '' }, tid: null, taskId: null, modal: null, confirm: null, draft: null, typing: null, bellOpen: false, demoSeen: false
+};
+const mem = id => S.members.find(m => m.id === id);
+const firm = id => S.firms.find(f => f.id === id);
+const getReq = id => S.reqs.find(r => r.id === id);
+const firmOf = id => { const m = mem(id); return m ? firm(m.firmId) : null; };
+const SUPER = { id: 'super', name: 'Finaira Super Admin', ini: 'FA', firmId: null, isSuper: true, designation: 'Platform administrator', circleRole: 'super', g: 0 };
+const meId = () => ROLE_TO_USER[document.body.dataset.role] || 'u0';
+function actor() {
+  if (S.actorId === 'super') return SUPER;
+  if (S.actorId === 'me') return mem(meId());
+  return mem(S.actorId) || mem(meId());
+}
+const nid = k => ++S.seq[k];
+const now = () => Date.now();
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage unavailable — state stays in memory */ }
+  syncTriage();
+  updateBadge();
+}
+function commit() { save(); refreshViews(); }
+
+/* ───────────────────────── access rules ───────────────────────── */
+// gate(): what may this member do in Circle right now?
+function gate(m) {
+  if (m.isSuper) return 'ok';
+  if (m.status === 'removed') return 'removed';
+  if (m.status === 'restricted') return 'restricted';
+  const f = firm(m.firmId);
+  if (!f.enrolled) return m.circleRole === 'admin' ? 'enroll' : 'firm_off';
+  if (!m.access) return 'no_access';
+  return 'ok';
+}
+const eligible = (id, exceptFirm) => {
+  const m = mem(id);
+  return !!m && m.firmId !== exceptFirm && m.status === 'active' && m.access && firm(m.firmId).enrolled;
+};
+const isAdminOf = (a, firmId) => !a.isSuper && a.circleRole === 'admin' && a.firmId === firmId;
+const circleIds = id => (S.myCircle[id] || []).map(x => x.id);
+const inCircle = (owner, id) => circleIds(owner).includes(id);
+const audLabel = r => r.audience === 'public' ? 'Public' : r.audience === 'circle' ? 'My Circle' : 'Selected members';
+
+// What an assignee (or anyone outside the requesting firm) may see of a requirement.
+// Deliberately a whitelist: internal client id, internal notes and every other
+// record of the requesting firm never reach this projection.
+function outsiderView(r, viewer) {
+  return {
+    id: r.id, taskId: r.taskId, title: r.title, desc: r.desc, cat: r.cat, skills: r.skills, deadline: r.deadline, fee: r.fee,
+    priority: r.priority, clientLabel: r.clientLabel, status: r.status, progress: r.progress, postedBy: r.postedBy, firmId: r.firmId,
+    audience: r.audience, deliverables: r.deliverables,
+    attachmentCount: r.attachments.length,
+    attachments: canOpenFiles(r, viewer) ? r.attachments : []
+  };
+}
+// Attachments are only ever downloadable by the requesting firm, or by the assigned member's firm
+// while the task is live. Before assignment — and after closure/withdrawal — outsiders get nothing.
+function canOpenFiles(r, a) {
+  if (a.isSuper) return false;
+  if (a.firmId === r.firmId) return true;
+  const asg = r.assignedTo ? mem(r.assignedTo) : null;
+  return !!asg && a.firmId === asg.firmId && LIVE.includes(r.status);
+}
+function taskRole(a, r) {
+  if (a.isSuper) return null;
+  if (a.firmId === r.firmId) return 'requester';
+  const asg = r.assignedTo ? mem(r.assignedTo) : null;
+  if (asg && a.firmId === asg.firmId) return 'assignee';
+  return null;
+}
+function canUpdateTask(a, r) {
+  return r.assignedTo && WORKING.concat(['completed']).includes(r.status) && (a.id === r.assignedTo || isAdminOf(a, firmOf(r.assignedTo).id)) && a.status === 'active';
+}
+
+/* ───────────────────────── notifications / audit / threads ───────────────────────── */
+function notify(to, text, go) {
+  if (!to) return;
+  S.notifs.unshift({ id: 'N' + nid('notif'), to, text, at: now(), read: false, go: go || null });
+  if (S.notifs.length > 200) S.notifs.length = 200;
+}
+function audit(who, text) {
+  S.audit.unshift({ id: 'L' + nid('audit'), at: now(), who, text });
+  if (S.audit.length > 150) S.audit.length = 150;
+}
+const rlog = (r, who, type, text) => r.log.push({ at: now(), who, type, text });
+function findThread(a, b, reqId) {
+  return S.threads.find(t => (t.reqId || null) === (reqId || null) && ((t.a === a && t.b === b) || (t.a === b && t.b === a)));
+}
+function ensureThread(a, b, reqId) {
+  let t = findThread(a, b, reqId);
+  if (!t) {
+    t = { id: 'T' + nid('thread'), reqId: reqId || null, a, b, msgs: [], read: {} };
+    t.read[a] = 0; t.read[b] = 0;
+    S.threads.push(t);
+  }
+  return t;
+}
+function addMsg(t, from, text, sys) {
+  t.msgs.push({ id: 'M' + nid('msg'), from: sys ? null : from, text, at: now(), sys: !!sys });
+  if (!sys) t.read[from] = t.msgs.length;
+}
+const unreadIn = (t, id) => t.msgs.slice(t.read[id] || 0).filter(m => !m.sys && m.from !== id).length;
+const myThreads = id => S.threads.filter(t => t.a === id || t.b === id);
+const unreadFor = id => S.notifs.filter(n => n.to === id && !n.read).length + myThreads(id).reduce((s, t) => s + unreadIn(t, id), 0);
+
+/* ───────────────────────── domain: enrolment & access ───────────────────────── */
+function enrollFirm(adminId) {
+  const m = mem(adminId), f = firm(m.firmId);
+  if (gate(m) !== 'enroll') return false;
+  f.enrolled = true; f.enrolledAt = now();
+  m.access = true; m.profile.published = true; m.profile.joined = now();
+  audit(m.name, 'Enrolled ' + f.name + ' in Finaira Circle');
+  notify(m.id, 'Welcome to Finaira Circle — your firm is enrolled. Grant access to your team from Members & Access.', { type: 'tab', id: 'access' });
+  // Colleagues who asked the Managing Partner to enrol the firm are told it is now possible to request access
+  return true;
+}
+function requestAccess(id) {
+  const m = mem(id);
+  if (S.accessReqs.some(q => q.memberId === id && q.status === 'pending')) return false;
+  S.accessReqs.push({ id: 'Q' + nid('acc'), memberId: id, at: now(), status: 'pending' });
+  const f = firm(m.firmId);
+  notify(f.adminId, m.name + ' requested Circle access', { type: 'tab', id: 'access' });
+  return true;
+}
+function nudgeEnroll(id) {
+  const m = mem(id), f = firm(m.firmId);
+  notify(f.adminId, m.name + ' asked you to enrol ' + f.name + ' in Finaira Circle', { type: 'tab', id: 'access' });
+}
+function setAccess(by, memberId, on) {
+  const m = mem(memberId), a = mem(by);
+  if (!a || !isAdminOf(a, m.firmId) || !firm(m.firmId).enrolled) return false;
+  m.access = !!on;
+  if (on) { m.profile.published = true; if (!m.profile.joined) m.profile.joined = now(); }
+  S.accessReqs.forEach(q => { if (q.memberId === memberId && q.status === 'pending') q.status = on ? 'approved' : 'declined'; });
+  if (!on) {
+    // revoking access also withdraws the member from open conversations they started in Circle
+    S.reqs.forEach(r => r.interests.forEach(i => { if (i.memberId === memberId && i.status === 'pending') i.status = 'withdrawn'; }));
+  }
+  notify(memberId, on ? a.name + ' granted you access to Finaira Circle' : 'Your Circle access was removed by ' + a.name, on ? { type: 'tab', id: 'directory' } : null);
+  audit(a.name, (on ? 'Granted' : 'Revoked') + ' Circle access — ' + m.name + ' (' + firm(m.firmId).name + ')');
+  return true;
+}
+function adminSetStatus(by, memberId, status, reason) {
+  const m = mem(memberId);
+  if (!m) return;
+  m.status = status;
+  if (status === 'restricted' || status === 'removed') {
+    S.reqs.forEach(r => {
+      r.interests.forEach(i => { if (i.memberId === memberId && i.status === 'pending') i.status = 'withdrawn'; });
+      if (r.recipients[memberId] === 'pending') r.recipients[memberId] = 'declined';
+    });
+  }
+  if (status === 'removed') {
+    m.access = false; m.profile.published = false;
+    Object.keys(S.myCircle).forEach(k => { S.myCircle[k] = S.myCircle[k].filter(x => x.id !== memberId); });
+    S.reqs.filter(r => r.assignedTo === memberId && WORKING.includes(r.status)).forEach(r => {
+      const poster = mem(r.postedBy);
+      r.assignedTo = null; r.assignedAt = null; r.status = 'open'; r.progress = 0; r.taskId = null;
+      r.recipients[memberId] = 'declined';
+      Object.keys(r.recipients).forEach(id => { if (r.recipients[id] === 'unavailable' && eligible(id, r.firmId)) r.recipients[id] = 'pending'; });
+      r.interests.forEach(i => { if (i.status === 'not_selected' && eligible(i.memberId, r.firmId)) i.status = 'pending'; if (i.status === 'selected') i.status = 'withdrawn'; });
+      rlog(r, 'Finaira', 'reopened', m.name + ' was removed from Circle — requirement reopened');
+      notify(poster.id, m.name + ' was removed from Circle. “' + r.title + '” is open again.', { type: 'req', id: r.id });
+    });
+  }
+  if (status === 'active') { /* reinstated: access/profile left as they were */ }
+  const verb = { restricted: 'Restricted', removed: 'Removed', active: 'Restored' }[status];
+  notify(memberId, status === 'active' ? 'Your Circle access was restored by Finaira.' : 'Your Circle access was ' + status + ' by Finaira' + (reason ? ' — ' + reason : '.'), null);
+  audit('Finaira Super Admin', verb + ' ' + m.name + ' (' + firm(m.firmId).name + ')' + (reason ? ' — ' + reason : ''));
+}
+function saveProfile(id, d) {
+  const m = mem(id);
+  Object.assign(m.profile, d);
+}
+
+/* ───────────────────────── domain: My Circle ───────────────────────── */
+function toggleCircleMember(owner, id) {
+  const list = S.myCircle[owner] || (S.myCircle[owner] = []);
+  const i = list.findIndex(x => x.id === id);
+  if (i >= 0) { list.splice(i, 1); return false; }
+  list.push({ id, via: 'connected', n: 0, addedAt: now() });
+  return true;
+}
+function bond(a, b) {
+  [[a, b], [b, a]].forEach(([o, id]) => {
+    const list = S.myCircle[o] || (S.myCircle[o] = []);
+    let x = list.find(y => y.id === id);
+    if (!x) { x = { id, via: 'worked', n: 0, addedAt: now() }; list.push(x); }
+    x.via = 'worked'; x.n++;
+  });
+}
+
+/* ───────────────────────── domain: requirements ───────────────────────── */
+function postReq(by, d) {
+  const m = mem(by);
+  const id = 'R-' + nid('req');
+  const r = {
+    id, title: d.title, desc: d.desc, cat: d.cat, skills: d.skills, deadline: d.deadline, fee: d.fee, priority: d.priority,
+    audience: d.audience, recipients: {}, postedBy: by, firmId: m.firmId, clientId: d.clientId || null,
+    clientLabel: d.clientLabel || 'Client details withheld',
+    attachments: d.attachments.map(f => ({ id: 'A' + nid('att'), name: f.name, size: f.size })),
+    interests: [], assignedTo: null, assignedAt: null, status: 'open', progress: 0, taskId: null, log: [], deliverables: [],
+    createdAt: now(), closedAt: null, completedAt: null
+  };
+  let ids = [];
+  if (d.audience === 'circle') ids = circleIds(by);
+  if (d.audience === 'selected') ids = d.recipients;
+  ids = ids.filter(x => eligible(x, m.firmId));
+  ids.forEach(x => { r.recipients[x] = 'pending'; });
+  const where = d.audience === 'public' ? 'Posted to the public Circle board' : d.audience === 'circle' ? 'Shared with ' + plural(ids.length, 'member') + ' of My Circle' : 'Shared privately with ' + plural(ids.length, 'member');
+  rlog(r, m.name, 'posted', where);
+  S.reqs.unshift(r);
+  ids.forEach(x => notify(x, m.name + ' (' + firm(m.firmId).name + ') shared “' + r.title + '” with you', { type: 'req', id: r.id }));
+  audit(m.name, where + ' — ' + r.title);
+  return r;
+}
+function expressInterest(reqId, by, note, quote) {
+  const r = getReq(reqId), m = mem(by);
+  if (!r || r.status !== 'open' || r.audience !== 'public' || !eligible(by, r.firmId)) return false;
+  if (r.interests.some(i => i.memberId === by && i.status === 'pending')) return false;
+  r.interests = r.interests.filter(i => i.memberId !== by);
+  r.interests.push({ memberId: by, note: note || '', quote: quote || null, at: now(), status: 'pending' });
+  rlog(r, m.name, 'interest', m.name + ' expressed interest');
+  notify(r.postedBy, m.name + ' (' + firm(m.firmId).name + ') expressed interest in “' + r.title + '”', { type: 'req', id: r.id });
+  return true;
+}
+function withdrawInterest(reqId, by) {
+  const r = getReq(reqId);
+  const i = r && r.interests.find(x => x.memberId === by && x.status === 'pending');
+  if (!i) return false;
+  i.status = 'withdrawn';
+  return true;
+}
+function declineReq(reqId, by) {
+  const r = getReq(reqId);
+  if (!r || r.recipients[by] !== 'pending') return false;
+  r.recipients[by] = 'declined';
+  notify(r.postedBy, mem(by).name + ' declined “' + r.title + '”', { type: 'req', id: r.id });
+  return true;
+}
+// First accept wins: the single place where a shared request becomes unavailable to everyone else.
+function acceptReq(reqId, by) {
+  const r = getReq(reqId);
+  if (!r) return { ok: false, reason: 'missing' };
+  if (r.status !== 'open') return { ok: false, reason: 'taken' };
+  if (r.recipients[by] !== 'pending') return { ok: false, reason: 'not_recipient' };
+  if (!eligible(by, r.firmId)) return { ok: false, reason: 'restricted' };
+  assignCore(r, by, 'accepted');
+  return { ok: true };
+}
+function assignInterest(reqId, memberId) {
+  const r = getReq(reqId);
+  if (!r || r.status !== 'open' || !eligible(memberId, r.firmId)) return false;
+  assignCore(r, memberId, 'assigned');
+  return true;
+}
+function assignCore(r, mid, how) {
+  const a = mem(mid), p = mem(r.postedBy);
+  r.assignedTo = mid; r.assignedAt = now(); r.status = 'assigned'; r.progress = 0;
+  r.taskId = 'CR-' + String(nid('task')).padStart(4, '0');
+  Object.keys(r.recipients).forEach(id => {
+    if (id === mid) r.recipients[id] = 'accepted';
+    else if (r.recipients[id] === 'pending') {
+      r.recipients[id] = 'unavailable';
+      notify(id, '“' + r.title + '” is no longer available — it was accepted by another member', { type: 'req', id: r.id });
+    }
+  });
+  r.interests.forEach(i => {
+    if (i.memberId === mid) i.status = 'selected';
+    else if (i.status === 'pending') {
+      i.status = 'not_selected';
+      notify(i.memberId, p.name + ' assigned “' + r.title + '” to another member', { type: 'req', id: r.id });
+    }
+  });
+  rlog(r, a.name, how === 'accepted' ? 'assigned' : 'assigned', how === 'accepted' ? a.name + ' accepted the task — first to accept' : 'Assigned to ' + a.name);
+  if (how === 'accepted') notify(p.id, a.name + ' (' + firm(a.firmId).name + ') accepted “' + r.title + '” — task ' + r.taskId + ' created', { type: 'task', id: r.id });
+  else notify(a.id, p.name + ' (' + firm(p.firmId).name + ') assigned you “' + r.title + '” — task ' + r.taskId, { type: 'task', id: r.id });
+  const t = ensureThread(p.id, mid, r.id);
+  addMsg(t, null, 'Task assigned to ' + a.name + '. This chat is linked to ' + r.taskId + '.', true);
+  audit(p.name, 'Outsourced ' + r.taskId + ' to ' + a.name + ' (' + firm(a.firmId).name + ')');
+}
+function updateProgress(reqId, by, d) {
+  const r = getReq(reqId), m = mem(by);
+  if (!r || !canUpdateTask(m, r)) return false;
+  let { status, progress, note } = d;
+  if (status === 'completed') progress = 100;
+  if (status === 'review') progress = Math.max(progress, 90);
+  if (status === 'in_progress' && progress === 0) progress = 10;
+  if (status === 'assigned') progress = 0;
+  const changed = status !== r.status;
+  r.status = status; r.progress = progress;
+  if (status === 'completed') r.completedAt = now();
+  const lbl = ST[status].label;
+  rlog(r, m.name, 'progress', (changed ? 'Status → ' + lbl + ' · ' : 'Progress ') + progress + '%' + (note ? ' — ' + note : ''));
+  const poster = mem(r.postedBy);
+  notify(poster.id, status === 'completed' ? m.name + ' marked “' + r.title + '” as completed' : m.name + ' updated “' + r.title + '” — ' + lbl + ', ' + progress + '%', { type: 'task', id: r.id });
+  const t = findThread(poster.id, r.assignedTo, r.id);
+  if (t) addMsg(t, null, m.name + ' updated progress: ' + lbl + ' · ' + progress + '%' + (note ? ' — ' + note : ''), true);
+  return true;
+}
+function addDeliverable(reqId, by, f) {
+  const r = getReq(reqId), m = mem(by);
+  if (!r || !canUpdateTask(m, r)) return false;
+  r.deliverables.push({ name: f.name, size: f.size, by, at: now() });
+  rlog(r, m.name, 'deliverable', m.name + ' uploaded a deliverable — ' + f.name);
+  notify(r.postedBy, m.name + ' uploaded “' + f.name + '” on ' + r.taskId, { type: 'task', id: r.id });
+  return true;
+}
+function requestChanges(reqId, by, note) {
+  const r = getReq(reqId), m = mem(by);
+  if (!r || !['review', 'completed'].includes(r.status) || m.firmId !== r.firmId) return false;
+  r.status = 'in_progress'; r.progress = Math.min(r.progress, 85); r.completedAt = null;
+  rlog(r, m.name, 'changes', m.name + ' requested changes' + (note ? ' — ' + note : ''));
+  notify(r.assignedTo, m.name + ' requested changes on “' + r.title + '”' + (note ? ': ' + note : ''), { type: 'task', id: r.id });
+  const t = findThread(r.postedBy, r.assignedTo, r.id);
+  if (t) addMsg(t, null, m.name + ' requested changes' + (note ? ': ' + note : '.'), true);
+  return true;
+}
+function closeTask(reqId, by) {
+  const r = getReq(reqId), m = mem(by);
+  if (!r || r.status !== 'completed' || m.firmId !== r.firmId) return false;
+  r.status = 'closed'; r.closedAt = now();
+  rlog(r, m.name, 'closed', m.name + ' confirmed completion — task closed, outsourced access revoked');
+  const asg = mem(r.assignedTo);
+  asg.profile.tasksDone++;
+  bond(m.id, asg.id);
+  notify(asg.id, m.name + ' confirmed and closed “' + r.title + '”. Access to the task files has ended.', { type: 'task', id: r.id });
+  const t = findThread(r.postedBy, r.assignedTo, r.id);
+  if (t) addMsg(t, null, 'Task closed. Access to attachments has been revoked.', true);
+  audit(m.name, 'Closed ' + r.taskId + ' — access revoked for ' + asg.name);
+  return true;
+}
+function withdrawReq(reqId, by) {
+  const r = getReq(reqId), m = mem(by);
+  if (!r || r.status === 'closed' || r.status === 'withdrawn' || m.firmId !== r.firmId) return false;
+  const prev = r.status, asg = r.assignedTo;
+  r.status = 'withdrawn';
+  rlog(r, m.name, 'withdrawn', m.name + ' withdrew the requirement' + (asg ? ' — outsourced access revoked' : ''));
+  if (asg) {
+    notify(asg, m.name + ' withdrew “' + r.title + '”. Your access to the task files has ended.', { type: 'task', id: r.id });
+    const t = findThread(r.postedBy, asg, r.id);
+    if (t) addMsg(t, null, 'Task withdrawn by the requester. Access to attachments has been revoked.', true);
+  }
+  Object.keys(r.recipients).forEach(id => { if (r.recipients[id] === 'pending') r.recipients[id] = 'unavailable'; });
+  r.interests.forEach(i => { if (i.status === 'pending') i.status = 'not_selected'; });
+  audit(m.name, 'Withdrew ' + (r.taskId || r.id) + (prev === 'open' ? '' : ' (was ' + ST[prev].label + ')'));
+  return true;
+}
+
+/* ───────────────────────── domain: chat ───────────────────────── */
+const CANNED = [
+  'Thanks — I have gone through the details. Reviewing the attachments now.',
+  'Sounds good. I can start tomorrow morning and share a first draft within the timeline.',
+  'Quick question: will your team handle the portal submission, or should we?',
+  'Noted. I will update progress on the task as I go.',
+  'Understood. Happy to jump on a call if anything in the scope needs clarifying.'
+];
+function sendMsg(tid, by, text) {
+  const t = S.threads.find(x => x.id === tid);
+  if (!t || !text.trim()) return;
+  addMsg(t, by, text.trim());
+  const cp = t.a === by ? t.b : t.a;
+  commit();
+  if (S.sim && cp !== meId() && mem(cp) && mem(cp).access && mem(cp).status === 'active') {
+    ui.typing = tid; renderChatIfOpen();
+    setTimeout(() => {
+      const t2 = S.threads.find(x => x.id === tid);
+      if (!t2) return;
+      addMsg(t2, cp, CANNED[t2.msgs.length % CANNED.length]);
+      ui.typing = null;
+      commit();
+    }, 1500 + Math.random() * 1300);
+  }
+}
+
+/* ───────────────────────── view helpers ───────────────────────── */
+const avatar = (m, sz) => {
+  sz = sz || 34;
+  const bg = m.isSuper ? 'linear-gradient(135deg,#475166,#323B4D)' : GRADS[(m.g || 0) % GRADS.length];
+  return '<span class="cr-av" style="width:' + sz + 'px;height:' + sz + 'px;font-size:' + Math.max(9, Math.round(sz * .34)) + 'px;background:' + bg + '">' + esc(m.ini) + '</span>';
+};
+const AVAIL = { available: 'Available', limited: 'Limited availability', unavailable: 'Unavailable' };
+const availPill = v => '<span class="cr-avail ' + v + '">' + AVAIL[v] + '</span>';
+const feeText = f => f.mode === 'fixed' ? rupee(f.amount) + ' fixed fee' : 'Open to quotes';
+const skillTags = (arr, mine, max) => {
+  const list = max ? arr.slice(0, max) : arr;
+  const more = max && arr.length > max ? '<span class="cr-tag">+' + (arr.length - max) + '</span>' : '';
+  return '<div class="cr-tags">' + list.map(s => '<span class="cr-tag' + (mine && mine.includes(s) ? ' match' : '') + '">' + esc(s) + '</span>').join('') + more + '</div>';
+};
+const REQ_PILL = { open: ['blue', 'Open'], assigned: ['ind', 'Assigned'], in_progress: ['blue', 'In progress'], review: ['warn', 'In review'], completed: ['ok', 'Completed'], closed: ['off', 'Closed'], withdrawn: ['off', 'Withdrawn'] };
+const reqPill = r => '<span class="cr-pill ' + REQ_PILL[r.status][0] + '">' + REQ_PILL[r.status][1] + '</span>';
+const prioBadge = p => '<span class="badge ' + p.toLowerCase() + '">' + esc(p) + '</span>';
+const toast = m => { if (typeof showKsToast === 'function') showKsToast(m); };
+const audPill = r => r.audience === 'public'
+  ? '<span class="cr-pill ind">' + ico('globe', 11) + ' Public</span>'
+  : '<span class="cr-pill blue">' + ico('lock', 11) + ' ' + (r.audience === 'circle' ? 'My Circle' : 'Private') + '</span>';
+const emptyBox = (icon, title, text, action) => '<div class="cr-empty">' + ico(icon) + '<b>' + title + '</b>' + text + (action ? '<div style="margin-top:14px;">' + action + '</div>' : '') + '</div>';
+const activeScreen = id => { const e = document.getElementById('screen-' + id); return !!e && e.classList.contains('active'); };
+function boundaryBox(kind, extra) {
+  const items = kind === 'to'
+    ? ['This task and its attachments only', 'Chat with the requesting member', 'Progress updates and deliverables for this task']
+    : ['Only this task and its attachments are shared with the assignee', 'Your other clients, tasks, documents and billing stay private', 'Access ends automatically when the task is closed or withdrawn'];
+  return '<div class="cr-boundary"><h5>' + ico('shield') + (kind === 'to' ? 'Scoped access' : 'Data boundary') + '</h5>' + (extra || '') +
+    '<ul>' + items.map(i => '<li>' + i + '</li>').join('') + '</ul></div>';
+}
+
+/* ───────────────────────── Circle screen shell ───────────────────────── */
+function renderCircle() { keepFocus(renderCircleInner); }
+function renderCircleInner() {
+  const a = actor(), g = gate(a);
+  const body = $('#crBody'), tabsEl = $('#crTabs');
+  const prevScroll = body.scrollTop, prevTab = ui.tab;
+  renderDemo(a);
+  renderBanner(a);
+  if (g !== 'ok') {
+    tabsEl.style.display = 'none';
+    $('#crToolbar').innerHTML = '';
+    body.innerHTML = gateHTML(a, g);
+    return;
+  }
+  const tabs = tabList(a);
+  if (!tabs.find(t => t.id === ui.tab)) ui.tab = tabs[0].id;
+  body.classList.toggle('fit', ui.tab === 'messages');
+  body.innerHTML = TAB_RENDER[ui.tab](a); // body first: opening Messages marks them read before counts are drawn
+  tabsEl.style.display = '';
+  tabsEl.innerHTML = tabList(a).map(t =>
+    '<button class="cr-tab' + (t.id === ui.tab ? ' active' : '') + '" role="tab" aria-selected="' + (t.id === ui.tab) + '" onclick="Circle.tab(\'' + t.id + '\')">' + t.label +
+    (t.count ? '<span class="cr-count' + (t.hot ? ' hot' : '') + '">' + t.count + '</span>' : '') + '</button>').join('');
+  renderToolbar(a);
+  if (prevTab === ui.tab) body.scrollTop = prevScroll;
+  if (ui.tab === 'messages') scrollMsgs();
+  renderBell();
+}
+function tabList(a) {
+  if (a.isSuper) return [{ id: 'sa_members', label: 'Firms & members' }, { id: 'sa_audit', label: 'Activity log' }];
+  const t = [];
+  const visible = boardReqs(a), openForMe = visible.filter(r => ['can_interest', 'can_accept'].includes(reqState(r, a)));
+  const posts = myPosts(a), assigned = myAssigned(a);
+  const unread = myThreads(a.id).reduce((s, th) => s + unreadIn(th, a.id), 0);
+  t.push({ id: 'directory', label: 'Directory' });
+  t.push({ id: 'board', label: 'Requirements', count: openForMe.length || '', hot: true });
+  t.push({ id: 'posts', label: 'My Posts', count: posts.filter(r => r.status === 'open').length || '' });
+  t.push({ id: 'circle', label: 'My Circle', count: (S.myCircle[a.id] || []).length || '' });
+  t.push({ id: 'assigned', label: 'Assigned to me', count: assigned.filter(r => WORKING.includes(r.status)).length || '' });
+  t.push({ id: 'messages', label: 'Messages', count: unread || '', hot: true });
+  if (a.circleRole === 'admin') {
+    const pend = S.accessReqs.filter(q => q.status === 'pending' && mem(q.memberId).firmId === a.firmId).length;
+    t.push({ id: 'access', label: 'Members & Access', count: pend || '', hot: true });
+  }
+  return t;
+}
+function renderToolbar(a) {
+  const el = $('#crToolbar');
+  if (a.isSuper) { el.innerHTML = ''; return; }
+  el.innerHTML =
+    '<button class="btn btn-secondary cr-bell" onclick="Circle.toggleBell(event)" aria-label="Circle notifications">' + ico('bell') + '<span class="cr-dot" id="crBellDot" style="display:none"></span></button>' +
+    '<button class="btn btn-secondary" onclick="Circle.editProfile()">' + ico('user') + 'My Circle profile</button>' +
+    '<button class="btn btn-primary" onclick="Circle.compose()">' + ico('plus') + 'Post a requirement</button>';
+}
+function renderDemo(a) {
+  const me = mem(meId());
+  const groups = {};
+  S.members.forEach(m => { if (m.firmId !== MY_FIRM && firm(m.firmId).enrolled && m.access) (groups[m.firmId] = groups[m.firmId] || []).push(m); });
+  const opts = '<option value="me"' + (S.actorId === 'me' ? ' selected' : '') + '>You — ' + esc(me.name) + ' · ' + esc(firm(MY_FIRM).name) + '</option>' +
+    Object.keys(groups).map(fid => '<optgroup label="' + esc(firm(fid).name) + '">' + groups[fid].map(m => '<option value="' + m.id + '"' + (S.actorId === m.id ? ' selected' : '') + '>' + esc(m.name) + ' — ' + esc(m.designation) + '</option>').join('') + '</optgroup>').join('') +
+    '<option value="super"' + (S.actorId === 'super' ? ' selected' : '') + '>Finaira Super Admin</option>';
+  $('#crDemo').innerHTML = '<b>Demo</b><span>Act as</span><select onchange="Circle.setActor(this.value)" aria-label="Demo perspective">' + opts + '</select>' +
+    '<span class="grow"></span><label><input type="checkbox" ' + (S.sim ? 'checked' : '') + ' onchange="Circle.setSim(this.checked)"> Simulate responses from other firms</label>' +
+    '<button onclick="Circle.resetDemo()">Reset demo data</button>';
+}
+function renderBanner(a) {
+  const el = $('#crBanner');
+  if (S.actorId === 'me') { el.style.display = 'none'; return; }
+  el.style.display = 'flex';
+  el.innerHTML = ico('eye', 15) + '<span>Viewing Circle as <b>' + esc(a.name) + '</b>' + (a.isSuper ? ' — platform-wide controls' : ' · ' + esc(firm(a.firmId).name)) + '. Anything you do here is done on their behalf.</span>' +
+    '<button class="btn btn-secondary cr-btn-sm" onclick="Circle.setActor(\'me\')">Back to my view</button>';
+}
+function gateHTML(a, g) {
+  const f = a.firmId ? firm(a.firmId) : null;
+  if (g === 'enroll') {
+    return '<div class="cr-hero"><div class="cr-hero-top"><div class="cr-hero-mark">' + ico('logo') + '</div>' +
+      '<h2>Bring ' + esc(f.name) + ' into Finaira Circle</h2>' +
+      '<p class="sub">A trusted network of professionals across firms. Discover expertise, share workload and outsource individual tasks — and keep every conversation and deliverable inside Finaira.</p></div>' +
+      '<div class="cr-hero-cols"><div class="cr-hero-col yes"><h4>' + ico('check') + 'What Circle members see</h4><ul>' +
+      '<li>Your Circle profile: skills, expertise, firm and availability</li><li>Requirements you choose to post, and only the ones you post</li><li>An outsourced task and its attachments — once you assign it</li></ul></div>' +
+      '<div class="cr-hero-col no"><h4>' + ico('lock') + 'What is never shared</h4><ul>' +
+      '<li>Your client list, client records and documents</li><li>Any other task, invoice or billing data</li><li>Your internal team structure beyond enrolled members</li></ul></div></div>' +
+      '<div class="cr-hero-foot"><label class="cr-check"><input type="checkbox" id="crAgree" onchange="document.getElementById(\'crEnrollBtn\').disabled=!this.checked"> I am authorised to enrol ' + esc(f.name) + ' and agree that Circle access is limited to the specific outsourced task and its attachments.</label>' +
+      '<button class="btn btn-primary" id="crEnrollBtn" disabled onclick="Circle.enroll()">' + ico('check') + 'Enrol my firm in Circle</button>' +
+      '<span style="font-size:11px;color:var(--n400);">You can then grant Circle access to individual team members. Finaira can restrict members at any time.</span></div></div>';
+  }
+  if (g === 'firm_off') {
+    const adm = mem(f.adminId);
+    const asked = S.notifs.some(n => n.to === adm.id && n.text.indexOf(a.name + ' asked you to enrol') === 0);
+    return '<div class="cr-lockcard"><div class="cr-hero-mark">' + ico('lock') + '</div><h3>Your firm has not joined Circle</h3>' +
+      '<p>Finaira Circle is opt-in. Only a Firm Admin or Managing Partner can enrol ' + esc(f.name) + ' — currently <b>' + esc(adm.name) + '</b>.</p>' +
+      (asked ? '<span class="cr-pill ok">' + ico('check', 11) + ' ' + esc(adm.name.split(' ')[0]) + ' has been notified</span>' : '<button class="btn btn-primary" onclick="Circle.nudgeEnroll()">' + ico('send') + 'Ask ' + esc(adm.name.split(' ')[0]) + ' to enrol the firm</button>') + '</div>';
+  }
+  if (g === 'no_access') {
+    const adm = mem(f.adminId);
+    const pending = S.accessReqs.some(q => q.memberId === a.id && q.status === 'pending');
+    const declined = S.accessReqs.filter(q => q.memberId === a.id).slice(-1)[0];
+    return '<div class="cr-lockcard"><div class="cr-hero-mark">' + ico('lock') + '</div><h3>Circle access required</h3>' +
+      '<p>' + esc(f.name) + ' is enrolled in Circle, but your account has not been granted access yet. ' + esc(adm.name) + ' manages access for your firm.' +
+      (declined && declined.status === 'declined' ? '<br><span style="color:var(--d400)">Your last request was declined.</span>' : '') + '</p>' +
+      (pending ? '<span class="cr-pill warn">' + ico('clock', 11) + ' Request sent — waiting for ' + esc(adm.name.split(' ')[0]) + '</span>' : '<button class="btn btn-primary" onclick="Circle.requestAccess()">' + ico('send') + 'Request access</button>') + '</div>';
+  }
+  if (g === 'restricted') return '<div class="cr-lockcard"><div class="cr-hero-mark">' + ico('ban') + '</div><h3>Your Circle access is restricted</h3><p>Finaira has temporarily restricted this account. You cannot browse, post or respond in Circle. Please contact your Firm Admin or Finaira support.</p></div>';
+  return '<div class="cr-lockcard"><div class="cr-hero-mark">' + ico('ban') + '</div><h3>Removed from Circle</h3><p>This account was removed from Finaira Circle by Finaira. Please contact support if you believe this is a mistake.</p></div>';
+}
+
+/* ───────────────────────── Directory ───────────────────────── */
+function visibleProfiles(a) {
+  return S.members.filter(m => m.firmId !== a.firmId && m.status === 'active' && m.access && m.profile.published && firm(m.firmId).enrolled);
+}
+function rDirectory(a) {
+  const all = visibleProfiles(a);
+  const skills = [...new Set(all.reduce((s, m) => s.concat(m.profile.skills), []))].sort();
+  const firms = [...new Set(all.map(m => m.firmId))].map(firm);
+  const d = ui.dir;
+  return '<div class="cr-filters"><div class="search-bar">' + ico('search') + '<input id="crDirQ" type="text" placeholder="Search name, firm or skill…" value="' + esc(d.q) + '" oninput="Circle.dirFilter()" aria-label="Search directory"></div>' +
+    '<select class="cr-sel" id="crDirSkill" onchange="Circle.dirFilter()" aria-label="Skill"><option value="">All skills</option>' + skills.map(s => '<option' + (d.skill === s ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select>' +
+    '<select class="cr-sel" id="crDirAvail" onchange="Circle.dirFilter()" aria-label="Availability"><option value="">Any availability</option>' + Object.keys(AVAIL).map(k => '<option value="' + k + '"' + (d.avail === k ? ' selected' : '') + '>' + AVAIL[k] + '</option>').join('') + '</select>' +
+    '<select class="cr-sel" id="crDirFirm" onchange="Circle.dirFilter()" aria-label="Firm"><option value="">All firms</option>' + firms.map(f => '<option value="' + f.id + '"' + (d.firm === f.id ? ' selected' : '') + '>' + esc(f.name) + '</option>').join('') + '</select></div>' +
+    '<div class="cr-meta-line" id="crDirMeta"></div><div class="cr-grid" id="crDirGrid">' + dirCards(a) + '</div>';
+}
+function dirList(a) {
+  const d = ui.dir, q = d.q.trim().toLowerCase(), order = { available: 0, limited: 1, unavailable: 2 };
+  return visibleProfiles(a).filter(m => {
+    if (d.skill && !m.profile.skills.includes(d.skill)) return false;
+    if (d.avail && m.profile.avail !== d.avail) return false;
+    if (d.firm && m.firmId !== d.firm) return false;
+    if (q && !(m.name + ' ' + firm(m.firmId).name + ' ' + m.profile.headline + ' ' + m.profile.skills.join(' ')).toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((x, y) => order[x.profile.avail] - order[y.profile.avail] || x.name.localeCompare(y.name));
+}
+function dirCards(a) {
+  const list = dirList(a);
+  const meta = $('#crDirMeta');
+  if (meta) meta.textContent = plural(list.length, 'professional') + ' in the Circle directory';
+  if (!list.length) return '<div style="grid-column:1/-1">' + emptyBox('users', 'No professionals match', 'Try clearing a filter or searching a different skill.') + '</div>';
+  return list.map(m => {
+    const p = m.profile, f = firm(m.firmId), inC = inCircle(a.id, m.id);
+    return '<div class="cr-card click" onclick="Circle.viewProfile(\'' + m.id + '\')"><div class="cr-card-head">' + avatar(m, 44) +
+      '<div style="flex:1;min-width:0"><div class="cr-card-name">' + esc(m.name) + '</div><div class="cr-card-sub">' + esc(m.designation) + '</div>' +
+      '<div class="cr-card-firm">' + ico('building') + esc(f.name) + ' · ' + esc(f.city) + '</div></div>' + availPill(p.avail) + '</div>' +
+      '<div class="cr-headline">' + esc(p.headline) + '</div><div class="cr-bio">' + esc(p.bio) + '</div>' + skillTags(p.skills, a.profile ? a.profile.skills : [], 5) +
+      '<div class="cr-stat-row"><span><b>' + p.exp + '</b> yrs experience</span><span><b>' + p.tasksDone + '</b> Circle tasks</span><span>Replies in ~<b>' + p.respHours + 'h</b></span></div>' +
+      '<div class="cr-card-foot"><button class="btn ' + (inC ? 'btn-secondary' : 'btn-secondary') + ' cr-btn-sm" onclick="event.stopPropagation();Circle.toggleCircle(\'' + m.id + '\')">' + (inC ? ico('check', 13) + 'In My Circle' : ico('plus', 13) + 'Add to My Circle') + '</button>' +
+      '<button class="btn btn-primary cr-btn-sm" onclick="event.stopPropagation();Circle.share(\'' + m.id + '\')">Share requirement</button></div></div>';
+  }).join('');
+}
+
+/* ───────────────────────── Requirements board ───────────────────────── */
+function reqState(r, a) {
+  if (a.firmId === r.firmId) return 'mine';
+  if (r.assignedTo === a.id) return 'assigned_me';
+  const asg = r.assignedTo && mem(r.assignedTo);
+  if (asg && asg.firmId === a.firmId) return 'assigned_colleague';
+  const myInt = r.interests.find(i => i.memberId === a.id);
+  if (r.status === 'open') {
+    if (r.audience === 'public') return myInt && myInt.status === 'pending' ? 'interest_sent' : 'can_interest';
+    const rs = r.recipients[a.id];
+    return rs === 'pending' ? 'can_accept' : rs === 'declined' ? 'declined' : 'hidden';
+  }
+  if (r.status === 'withdrawn') return 'withdrawn';
+  return 'taken';
+}
+function boardReqs(a) {
+  return S.reqs.filter(r => {
+    if (r.firmId === a.firmId) return false;
+    const st = reqState(r, a);
+    if (st === 'hidden') return false;
+    if (r.audience === 'public') return r.status === 'open' || r.interests.some(i => i.memberId === a.id) || ['assigned_me', 'assigned_colleague'].includes(st);
+    return r.recipients[a.id] !== undefined;
+  }).sort((x, y) => {
+    const rank = r => ['can_interest', 'can_accept'].includes(reqState(r, a)) ? 0 : 1;
+    return rank(x) - rank(y) || y.createdAt - x.createdAt;
+  });
+}
+function rBoard(a) {
+  const b = ui.board;
+  return '<div class="cr-filters"><div class="cr-seg" role="group" aria-label="Audience">' +
+    [['all', 'All'], ['public', 'Public'], ['direct', 'Shared with me']].map(s => '<button class="' + (b.seg === s[0] ? 'active' : '') + '" onclick="Circle.boardSeg(\'' + s[0] + '\')">' + s[1] + '</button>').join('') + '</div>' +
+    '<div class="search-bar">' + ico('search') + '<input id="crBoardQ" type="text" placeholder="Search requirements…" value="' + esc(b.q) + '" oninput="Circle.boardFilter()" aria-label="Search requirements"></div>' +
+    '<select class="cr-sel" id="crBoardCat" onchange="Circle.boardFilter()" aria-label="Category"><option value="">All categories</option>' + CATS.map(c => '<option' + (b.cat === c ? ' selected' : '') + '>' + c + '</option>').join('') + '</select></div>' +
+    '<div class="cr-meta-line" id="crBoardMeta"></div><div class="cr-grid" id="crBoardGrid">' + boardCards(a) + '</div>';
+}
+function boardCards(a) {
+  const b = ui.board, q = b.q.trim().toLowerCase();
+  const list = boardReqs(a).filter(r => {
+    if (b.seg === 'public' && r.audience !== 'public') return false;
+    if (b.seg === 'direct' && r.audience === 'public') return false;
+    if (b.cat && r.cat !== b.cat) return false;
+    if (q && !(r.title + ' ' + r.desc + ' ' + r.skills.join(' ') + ' ' + firm(r.firmId).name).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const meta = $('#crBoardMeta');
+  if (meta) meta.textContent = plural(list.filter(r => ['can_interest', 'can_accept'].includes(reqState(r, a))).length, 'open requirement') + ' you can respond to';
+  if (!list.length) return '<div style="grid-column:1/-1">' + emptyBox('brief', 'No requirements right now', 'Public posts from other firms and requirements shared directly with you will appear here.') + '</div>';
+  return list.map(r => reqCard(r, a)).join('');
+}
+function stateRibbon(r, st) {
+  switch (st) {
+    case 'interest_sent': return '<span class="cr-ribbon wait">' + ico('clock') + 'Interest sent</span>';
+    case 'declined': return '<span class="cr-ribbon taken">You declined</span>';
+    case 'assigned_me': return '<span class="cr-ribbon you">' + ico('check') + 'Assigned to you</span>';
+    case 'assigned_colleague': return '<span class="cr-ribbon info">Assigned to a colleague</span>';
+    case 'taken': return '<span class="cr-ribbon taken">' + ico('ban') + (r.audience === 'public' ? 'Assigned to another member' : 'No longer available — accepted by another member') + '</span>';
+    case 'withdrawn': return '<span class="cr-ribbon taken">Withdrawn by requester</span>';
+    default: return '';
+  }
+}
+function reqActions(r, a, st, modal) {
+  const id = r.id;
+  if (st === 'can_interest') return '<button class="btn btn-primary cr-btn-sm" onclick="event.stopPropagation();Circle.interest(\'' + id + '\')">Express interest</button>';
+  if (st === 'can_accept') return '<button class="btn btn-primary cr-btn-sm" onclick="event.stopPropagation();Circle.askAccept(\'' + id + '\')">' + ico('check', 13) + 'Accept task</button><button class="btn btn-secondary cr-btn-sm" onclick="event.stopPropagation();Circle.decline(\'' + id + '\')">Decline</button>';
+  if (st === 'interest_sent') return stateRibbon(r, st) + (modal ? '<button class="btn btn-secondary cr-btn-sm" onclick="Circle.withdrawInterest(\'' + id + '\')">Withdraw interest</button>' : '');
+  if (st === 'assigned_me') return stateRibbon(r, st) + '<button class="btn btn-primary cr-btn-sm" onclick="event.stopPropagation();Circle.openTask(\'' + id + '\')">Open task</button>';
+  return stateRibbon(r, st);
+}
+function reqCard(r, a) {
+  const st = reqState(r, a), p = mem(r.postedBy), f = firm(r.firmId), du = dueInfo(r.deadline);
+  const dim = ['taken', 'declined', 'withdrawn'].includes(st);
+  return '<div class="cr-card click' + (dim ? ' dim' : '') + '" onclick="Circle.viewReq(\'' + r.id + '\')"><div class="cr-card-head">' + avatar(p, 36) +
+    '<div style="flex:1;min-width:0"><div class="cr-card-name" style="font-size:13px">' + esc(p.name) + '</div><div class="cr-card-firm">' + ico('building') + esc(f.name) + ' · ' + esc(f.city) + '</div></div>' +
+    (r.audience === 'public' ? audPill(r) : '<span class="cr-pill blue">' + ico('lock', 11) + ' Shared with you</span>') + '</div>' +
+    '<div class="cr-title">' + esc(r.title) + '</div>' +
+    '<div class="cr-kv"><span class="badge neutral">' + esc(r.cat) + '</span>' + prioBadge(r.priority) + '<span class="' + (du.cls === 'overdue' ? 'danger' : du.cls) + '">' + ico('cal') + 'Due ' + du.text + '</span><span>' + ico('file') + plural(r.attachments.length, 'file') + '</span></div>' +
+    '<div class="cr-kv"><span><b style="color:var(--n900)">' + feeText(r.fee) + '</b></span></div>' +
+    skillTags(r.skills, a.profile ? a.profile.skills : [], 4) +
+    '<div class="cr-card-foot">' + reqActions(r, a, st, false) + '</div></div>';
+}
+
+/* ───────────────────────── My Posts ───────────────────────── */
+function myPosts(a) { return S.reqs.filter(r => r.postedBy === a.id || (isAdminOf(a, r.firmId))); }
+function responsesText(r) {
+  if (r.audience === 'public') {
+    const n = r.interests.filter(i => i.status !== 'withdrawn').length;
+    return n ? '<b>' + plural(n, 'interested member') + '</b>' : '<span style="color:var(--n400)">No interest yet</span>';
+  }
+  const ids = Object.keys(r.recipients), acc = ids.filter(i => r.recipients[i] === 'accepted').length, dec = ids.filter(i => r.recipients[i] === 'declined').length, pen = ids.filter(i => r.recipients[i] === 'pending').length;
+  return plural(ids.length, 'recipient') + (acc ? ' · <b>1 accepted</b>' : (pen ? ' · ' + pen + ' pending' : '') + (dec ? ' · ' + dec + ' declined' : ''));
+}
+function rPosts(a) {
+  const list = myPosts(a);
+  if (!list.length) return emptyBox('brief', 'You haven’t posted a requirement yet', 'Post a requirement to the whole Circle, share it with your My Circle list, or send it privately to selected members.', '<button class="btn btn-primary" onclick="Circle.compose()">' + ico('plus') + 'Post a requirement</button>');
+  return '<div class="cr-table-wrap"><table class="cr-table"><thead><tr><th>Requirement</th><th>Audience</th><th>Responses</th><th>Status</th><th>Assigned to</th><th>Posted</th></tr></thead><tbody>' +
+    list.map(r => {
+      const asg = r.assignedTo ? mem(r.assignedTo) : null;
+      return '<tr class="click" onclick="Circle.viewReq(\'' + r.id + '\')"><td><div style="font-weight:600;color:var(--n900)">' + esc(r.title) + '</div><div style="font-size:11px;color:var(--n400)">' + esc(r.cat) + ' · due ' + dstr(r.deadline) + (r.taskId ? ' · ' + r.taskId : '') + '</div></td>' +
+        '<td>' + audPill(r) + '</td><td style="font-size:12px">' + responsesText(r) + '</td><td>' + reqPill(r) + (WORKING.includes(r.status) ? '<div class="cr-mini-prog"><div class="prog-bar"><div class="prog-fill ok" style="width:' + r.progress + '%"></div></div><span>' + r.progress + '%</span></div>' : '') + '</td>' +
+        '<td>' + (asg ? '<div class="cr-person">' + avatar(asg, 26) + '<div><div class="n" style="font-size:12px">' + esc(asg.name) + '</div><div class="s">' + esc(firm(asg.firmId).name) + '</div></div></div>' : '<span style="color:var(--n300)">—</span>') + '</td>' +
+        '<td style="font-size:12px;color:var(--n500)">' + ago(r.createdAt) + (r.postedBy !== a.id ? '<div style="font-size:11px">by ' + esc(mem(r.postedBy).name) + '</div>' : '') + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+}
+
+/* ───────────────────────── My Circle ───────────────────────── */
+function rCircle(a) {
+  const list = S.myCircle[a.id] || [];
+  const head = '<div class="cr-info" style="margin-bottom:16px">' + ico('users') + '<div><b>My Circle</b> is your private list of professionals you have worked with or connected with. Share a requirement with them directly — or with everyone at once — instead of broadcasting it publicly. When it is shared with several people, <b>the first to accept is assigned the task</b> and it becomes unavailable to the rest.</div></div>';
+  if (!list.length) return head + emptyBox('users', 'Your My Circle is empty', 'Add professionals from the Directory. People you complete Circle tasks with are added automatically.', '<button class="btn btn-primary" onclick="Circle.tab(\'directory\')">Browse the directory</button>');
+  return head + '<div class="cr-grid">' + list.map(x => {
+    const m = mem(x.id);
+    if (!m) return '';
+    const ok = eligible(m.id, a.firmId), p = m.profile, f = firm(m.firmId);
+    return '<div class="cr-card' + (ok ? '' : ' dim') + '"><div class="cr-card-head">' + avatar(m, 42) +
+      '<div style="flex:1;min-width:0"><div class="cr-card-name">' + esc(m.name) + '</div><div class="cr-card-sub">' + esc(m.designation) + '</div><div class="cr-card-firm">' + ico('building') + esc(f.name) + '</div></div>' + (ok ? availPill(p.avail) : '<span class="cr-pill off">Not active in Circle</span>') + '</div>' +
+      '<div class="cr-headline">' + esc(p.headline) + '</div>' + skillTags(p.skills, null, 4) +
+      '<div class="cr-stat-row"><span>' + (x.via === 'worked' ? ico('check', 11) + ' <b>Worked together</b>' + (x.n ? ' · ' + plural(x.n, 'task') : '') : 'Connected') + '</span><span>Added ' + ago(x.addedAt) + '</span></div>' +
+      '<div class="cr-card-foot"><button class="btn btn-primary cr-btn-sm" ' + (ok ? '' : 'disabled') + ' onclick="Circle.share(\'' + m.id + '\')">Share requirement</button><button class="btn btn-secondary cr-btn-sm" ' + (ok ? '' : 'disabled') + ' onclick="Circle.message(\'' + m.id + '\')">' + ico('msg', 13) + 'Message</button><span class="grow"></span>' +
+      '<button class="btn btn-secondary cr-btn-sm" onclick="Circle.toggleCircle(\'' + m.id + '\')" aria-label="Remove from My Circle">' + ico('x', 13) + 'Remove</button></div></div>';
+  }).join('') + '</div>';
+}
+
+/* ───────────────────────── Assigned to me ───────────────────────── */
+function myAssigned(a) {
+  return S.reqs.filter(r => r.assignedTo && r.status !== 'withdrawn' && (r.assignedTo === a.id || isAdminOf(a, firmOf(r.assignedTo).id)));
+}
+function rAssigned(a) {
+  const list = myAssigned(a);
+  if (!list.length) return emptyBox('brief', 'No outsourced work assigned to you', 'Tasks you accept — or are assigned — from other firms show up here and in Task Triage with an Outsourced badge.', '<button class="btn btn-primary" onclick="Circle.tab(\'board\')">Browse requirements</button>');
+  return '<div class="cr-info" style="margin-bottom:16px">' + ico('shield') + '<div>You can open only the task and attachments assigned to you. Nothing else from the requesting firm is visible to you.</div></div><div class="cr-grid">' + list.map(r => {
+    const rq = mem(r.postedBy), du = dueInfo(r.deadline), live = LIVE.includes(r.status);
+    return '<div class="cr-card click" onclick="Circle.openTask(\'' + r.id + '\')"><div class="cr-card-head"><div style="flex:1;min-width:0"><div class="cr-kv" style="margin-bottom:5px"><span class="task-id-badge">' + esc(r.taskId) + '</span><span class="badge outsourced">Outsourced</span></div><div class="cr-title">' + esc(r.title) + '</div></div></div>' +
+      '<div class="cr-card-firm">' + ico('building') + 'From <b style="font-weight:600">' + esc(firm(r.firmId).name) + '</b> · ' + esc(rq.name) + '</div>' +
+      '<div class="cr-mini-prog" style="margin:0"><div class="prog-bar"><div class="prog-fill ok" style="width:' + r.progress + '%"></div></div><span>' + r.progress + '%</span></div>' +
+      '<div class="cr-kv"><span class="status-pill ' + (ST[r.status].pill || 'ns') + '">' + ST[r.status].pillLabel + '</span><span class="' + (du.cls === 'overdue' && r.status !== 'closed' ? 'danger' : du.cls) + '">' + ico('cal') + 'Due ' + du.text + '</span>' + (live ? '' : '<span>' + ico('lock') + 'Access ended</span>') + '</div></div>';
+  }).join('') + '</div>';
+}
+
+/* ───────────────────────── Messages / chat ───────────────────────── */
+function threadTitle(t, a) {
+  const other = mem(t.a === a.id ? t.b : t.a), r = t.reqId ? getReq(t.reqId) : null;
+  return { other, ctx: r ? (r.taskId ? r.taskId + ' · ' : '') + r.title : 'Direct message', r };
+}
+function rMessages(a) {
+  const list = myThreads(a.id).filter(t => t.msgs.length).sort((x, y) => y.msgs[y.msgs.length - 1].at - x.msgs[x.msgs.length - 1].at);
+  if (!list.length) return emptyBox('msg', 'No conversations yet', 'Message a professional from the Directory or My Circle, or chat with someone who has expressed interest in your requirement.', '<button class="btn btn-primary" onclick="Circle.tab(\'directory\')">Browse the directory</button>');
+  if (!list.find(t => t.id === ui.tid)) ui.tid = list[0].id;
+  const cur = S.threads.find(t => t.id === ui.tid);
+  let dirty = false;
+  if (unreadIn(cur, a.id)) { cur.read[a.id] = cur.msgs.length; dirty = true; }
+  const left = list.map(t => {
+    const ti = threadTitle(t, a), last = t.msgs[t.msgs.length - 1], u = unreadIn(t, a.id);
+    return '<div class="cr-thread' + (t.id === ui.tid ? ' active' : '') + '" onclick="Circle.openThread(\'' + t.id + '\')">' + avatar(ti.other, 34) + '<div style="flex:1;min-width:0"><div class="n"><span>' + esc(ti.other.name) + '</span><small>' + ago(last.at) + '</small></div><div class="c">' + esc(ti.ctx) + '</div><div class="p">' + (last.from === a.id ? 'You: ' : '') + esc(last.text) + '</div></div>' + (u ? '<span class="u">' + u + '</span>' : '') + '</div>';
+  }).join('');
+  if (dirty) save();
+  return '<div class="cr-split"><div class="cr-threads">' + left + '</div>' + chatPane(cur, a, true) + '</div>';
+}
+function chatPane(t, a, withHead) {
+  const ti = threadTitle(t, a);
+  const head = withHead ? '<div class="cr-chat-head">' + avatar(ti.other, 34) + '<div style="flex:1;min-width:0"><div class="t">' + esc(ti.other.name) + '</div><div class="s">' + esc(ti.other.designation) + ' · ' + esc(firm(ti.other.firmId).name) + '</div></div>' +
+    (ti.r && taskRole(a, ti.r) ? '<button class="btn btn-secondary cr-btn-sm" onclick="Circle.' + (ti.r.assignedTo ? 'openTask' : 'viewReq') + '(\'' + ti.r.id + '\')">' + (ti.r.assignedTo ? 'Open task' : 'View requirement') + '</button>' : '') + '</div>' : '';
+  return '<div class="cr-chatpane" data-tid="' + t.id + '">' + head + '<div class="cr-msgs" id="crMsgs">' + msgsHTML(t, a) + '</div><div class="cr-typing" id="crTyping" style="display:none"></div>' +
+    '<div class="cr-compose"><textarea id="crIn" rows="1" placeholder="Write a message…" onkeydown="Circle.chatKey(event)" aria-label="Message"></textarea><button class="btn btn-primary" onclick="Circle.send()" aria-label="Send">' + ico('send') + '</button></div></div>';
+}
+function msgsHTML(t, a) {
+  const typingName = ui.typing === t.id ? mem(t.a === a.id ? t.b : t.a).name.split(' ')[0] : null;
+  return t.msgs.map(m => m.sys ? '<div class="cr-msg sys">' + esc(m.text) + '</div>' :
+    '<div class="cr-msg ' + (m.from === a.id ? 'me' : 'them') + '">' + esc(m.text) + '<small>' + dtime(m.at) + '</small></div>').join('') +
+    (typingName ? '<div class="cr-msg sys">' + esc(typingName) + ' is typing…</div>' : '');
+}
+function scrollMsgs() { const e = $('#crMsgs'); if (e) e.scrollTop = e.scrollHeight; }
+function renderChatIfOpen() {
+  const pane = $('.cr-chatpane'); if (!pane) return;
+  const t = S.threads.find(x => x.id === pane.dataset.tid), a = actor();
+  if (!t) return;
+  $('#crMsgs').innerHTML = msgsHTML(t, a); scrollMsgs();
+}
+function startDirect(a, otherId) {
+  const t = ensureThread(a.id, otherId, null);
+  if (!t.msgs.length) addMsg(t, null, 'Direct conversation with ' + mem(otherId).name + ' (' + firm(mem(otherId).firmId).name + '). Do not share client data in direct messages — attach files to a requirement instead.', true);
+  ui.tid = t.id;
+  return t;
+}
+
+/* ───────────────────────── Members & Access (Firm Admin) ───────────────────────── */
+function rAccess(a) {
+  const f = firm(a.firmId), team = S.members.filter(m => m.firmId === a.firmId);
+  const withAccess = team.filter(m => m.access).length;
+  const rows = team.map(m => {
+    const pend = S.accessReqs.find(q => q.memberId === m.id && q.status === 'pending');
+    const isAdm = m.circleRole === 'admin';
+    return '<tr class="' + (pend ? 'pending' : '') + '"><td><div class="cr-person">' + avatar(m, 34) + '<div><div class="n">' + esc(m.name) + (m.id === a.id ? ' <span style="color:var(--n400);font-weight:400">(you)</span>' : '') + '</div><div class="s">' + esc(m.designation) + '</div></div></div></td>' +
+      '<td>' + (isAdm ? '<span class="cr-pill blue">Firm Admin</span>' : '<span class="cr-pill off">Member</span>') + '</td>' +
+      '<td>' + (m.access ? (m.profile.published ? '<span class="cr-pill ok">Published</span>' : '<span class="cr-pill off">Hidden</span>') : '<span style="color:var(--n300)">—</span>') + '</td>' +
+      '<td>' + (pend ? '<span class="cr-pill warn">' + ico('clock', 11) + ' Requested ' + ago(pend.at) + '</span> <span class="cr-actions" style="display:inline-flex;margin-left:6px"><button class="btn btn-primary cr-btn-sm" onclick="Circle.decideAccess(\'' + pend.id + '\',true)">Approve</button><button class="btn btn-secondary cr-btn-sm" onclick="Circle.decideAccess(\'' + pend.id + '\',false)">Decline</button></span>' : '') + '</td>' +
+      '<td style="text-align:right"><label class="cr-switch"><input type="checkbox" ' + (m.access ? 'checked' : '') + ' ' + (isAdm ? 'disabled' : '') + ' onchange="Circle.toggleAccess(\'' + m.id + '\',this.checked)" aria-label="Circle access for ' + esc(m.name) + '"><i></i></label></td></tr>';
+  }).join('');
+  return '<div class="cr-kpis"><div class="cr-kpi"><div class="v">' + withAccess + ' / ' + team.length + '</div><div class="l">Team members with Circle access</div></div>' +
+    '<div class="cr-kpi"><div class="v">' + myPosts(a).filter(r => r.status === 'open').length + '</div><div class="l">Open firm requirements</div></div>' +
+    '<div class="cr-kpi"><div class="v">' + S.reqs.filter(r => WORKING.includes(r.status) && (r.firmId === a.firmId || firmOf(r.assignedTo).id === a.firmId)).length + '</div><div class="l">Active outsourced tasks</div></div>' +
+    '<div class="cr-kpi"><div class="v" style="font-size:15px;line-height:1.5">' + dstr(isoOf(new Date(f.enrolledAt))) + '</div><div class="l">' + esc(f.name) + ' enrolled</div></div></div>' +
+    '<div class="cr-section-h">Circle access for your team</div>' +
+    '<div class="cr-table-wrap"><table class="cr-table"><thead><tr><th>Team member</th><th>Circle role</th><th>Directory profile</th><th>Access request</th><th style="text-align:right">Circle access</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<div class="cr-info" style="margin-top:16px">' + ico('shield') + '<div>Members with access can browse the directory, post and respond to requirements and chat. Cross-firm access is always limited to the single outsourced task and its attachments. Finaira can restrict or remove any member across firms at any time.</div></div>';
+}
+
+/* ───────────────────────── Finaira Super Admin ───────────────────────── */
+function memberStatusPill(m) {
+  if (m.status === 'removed') return '<span class="cr-pill bad">Removed</span>';
+  if (m.status === 'restricted') return '<span class="cr-pill warn">Restricted</span>';
+  return m.access ? '<span class="cr-pill ok">Active</span>' : '<span class="cr-pill off">No access</span>';
+}
+function rSuper() {
+  const enrolled = S.firms.filter(f => f.enrolled), mems = S.members.filter(m => firm(m.firmId).enrolled);
+  const kp = [[enrolled.length + ' / ' + S.firms.length, 'Firms enrolled'], [mems.filter(m => m.access && m.status === 'active').length, 'Active members'], [S.reqs.filter(r => r.status === 'open').length, 'Open requirements'], [S.reqs.filter(r => WORKING.includes(r.status)).length, 'Active outsourced tasks'], [mems.filter(m => m.status !== 'active').length, 'Restricted or removed']];
+  const s = ui.sa;
+  const firmRows = S.firms.map(f => {
+    const ms = S.members.filter(m => m.firmId === f.id), adm = mem(f.adminId);
+    return '<tr><td><div class="cr-person"><div><div class="n">' + esc(f.name) + '</div><div class="s">' + esc(f.city) + '</div></div></div></td><td>' + (f.enrolled ? '<span class="cr-pill ok">Enrolled</span>' : '<span class="cr-pill off">Not enrolled</span>') + '</td><td style="font-size:12px">' + esc(adm.name) + '</td><td>' + ms.filter(m => m.access).length + ' / ' + ms.length + '</td><td>' + S.reqs.filter(r => WORKING.includes(r.status) && (r.firmId === f.id || firmOf(r.assignedTo).id === f.id)).length + '</td></tr>';
+  }).join('');
+  return '<div class="cr-kpis">' + kp.map(k => '<div class="cr-kpi"><div class="v">' + k[0] + '</div><div class="l">' + k[1] + '</div></div>').join('') + '</div>' +
+    '<div class="cr-section-h">Firms</div><div class="cr-table-wrap"><table class="cr-table"><thead><tr><th>Firm</th><th>Circle</th><th>Firm Admin</th><th>Members with access</th><th>Active tasks</th></tr></thead><tbody>' + firmRows + '</tbody></table></div>' +
+    '<div class="cr-section-h">Members across firms</div><div class="cr-filters"><div class="search-bar">' + ico('search') + '<input id="crSaQ" type="text" placeholder="Search members…" value="' + esc(s.q) + '" oninput="Circle.saFilter()" aria-label="Search members"></div>' +
+    '<select class="cr-sel" id="crSaFirm" onchange="Circle.saFilter()" aria-label="Firm"><option value="">All firms</option>' + enrolled.map(f => '<option value="' + f.id + '"' + (s.firm === f.id ? ' selected' : '') + '>' + esc(f.name) + '</option>').join('') + '</select>' +
+    '<select class="cr-sel" id="crSaStatus" onchange="Circle.saFilter()" aria-label="Status"><option value="">Any status</option><option value="active"' + (s.status === 'active' ? ' selected' : '') + '>Active</option><option value="restricted"' + (s.status === 'restricted' ? ' selected' : '') + '>Restricted</option><option value="removed"' + (s.status === 'removed' ? ' selected' : '') + '>Removed</option></select></div>' +
+    '<div class="cr-table-wrap" id="crSaTable">' + saTable() + '</div>';
+}
+function saTable() {
+  const s = ui.sa, q = s.q.trim().toLowerCase();
+  const list = S.members.filter(m => firm(m.firmId).enrolled && (!s.firm || m.firmId === s.firm) && (!s.status || m.status === s.status) && (!q || (m.name + ' ' + firm(m.firmId).name).toLowerCase().includes(q)));
+  if (!list.length) return '<div style="padding:28px;text-align:center;color:var(--n400);font-size:13px">No members match.</div>';
+  return '<table class="cr-table"><thead><tr><th>Member</th><th>Firm</th><th>Circle role</th><th>Status</th><th>Activity</th><th>Actions</th></tr></thead><tbody>' + list.map(m => {
+    const posts = S.reqs.filter(r => r.postedBy === m.id).length, tasks = S.reqs.filter(r => r.assignedTo === m.id && WORKING.includes(r.status)).length;
+    return '<tr class="' + (m.status === 'removed' ? 'off' : '') + '"><td><div class="cr-person">' + avatar(m, 32) + '<div><div class="n">' + esc(m.name) + '</div><div class="s">' + esc(m.designation) + '</div></div></div></td><td style="font-size:12px">' + esc(firm(m.firmId).name) + '</td>' +
+      '<td>' + (m.circleRole === 'admin' ? '<span class="cr-pill blue">Firm Admin</span>' : '<span class="cr-pill off">Member</span>') + '</td><td>' + memberStatusPill(m) + '</td><td style="font-size:12px;color:var(--n500)">' + plural(posts, 'post') + ' · ' + plural(tasks, 'active task') + '</td>' +
+      '<td><div class="cr-actions">' + (m.status === 'active' ? '<button class="btn btn-secondary cr-btn-sm" onclick="Circle.saAct(\'' + m.id + '\',\'restricted\')">' + ico('ban', 13) + 'Restrict</button><button class="btn btn-danger cr-btn-sm" onclick="Circle.saAct(\'' + m.id + '\',\'removed\')">' + ico('trash', 13) + 'Remove</button>' :
+        m.status === 'restricted' ? '<button class="btn btn-secondary cr-btn-sm" onclick="Circle.saAct(\'' + m.id + '\',\'active\')">Restore</button><button class="btn btn-danger cr-btn-sm" onclick="Circle.saAct(\'' + m.id + '\',\'removed\')">' + ico('trash', 13) + 'Remove</button>' :
+          '<button class="btn btn-secondary cr-btn-sm" onclick="Circle.saAct(\'' + m.id + '\',\'active\')">Reinstate</button>') + '</div></td></tr>';
+  }).join('') + '</tbody></table>';
+}
+function rAudit() {
+  return '<div class="cr-table-wrap"><div style="padding:16px 20px"><div class="cr-timeline">' + S.audit.slice(0, 60).map(l => '<div class="cr-tl"><i></i><div><div class="t"><b>' + esc(l.who) + '</b> — ' + esc(l.text) + '</div><div class="w">' + dtime(l.at) + '</div></div></div>').join('') + '</div></div></div>';
+}
+const TAB_RENDER = { directory: rDirectory, board: rBoard, posts: rPosts, circle: rCircle, assigned: rAssigned, messages: rMessages, access: rAccess, sa_members: rSuper, sa_audit: rAudit };
+
+/* ───────────────────────── modal infrastructure ───────────────────────── */
+function openModal(o) {
+  ui.modal = o;
+  $('#crModalBox').className = 'ct-modal' + (o.size ? ' ' + o.size : '');
+  $('#crModalTitle').innerHTML = o.title;
+  fillModal();
+  $('#crModal').classList.remove('hidden');
+  $('#crModalBox').scrollTop = 0;
+}
+function fillModal() {
+  const c = ui.modal.render();
+  $('#crModalBody').innerHTML = c.body;
+  const foot = $('#crModalFoot');
+  foot.innerHTML = c.foot || '';
+  foot.style.display = c.foot ? '' : 'none';
+  if (ui.modal.after) ui.modal.after();
+}
+function closeModal(e) {
+  if (e && e.target !== $('#crModal')) return;
+  $('#crModal').classList.add('hidden');
+  ui.modal = null; ui.draft = null;
+}
+function confirmBox(o) {
+  ui.confirm = o;
+  $('#crConfirmTitle').innerHTML = o.title;
+  $('#crConfirmBody').innerHTML = o.body + (o.reason ? '<div class="ct-field"><label>' + esc(o.reason) + ' <span>(optional — recorded in the audit log)</span></label><textarea class="ct-input" id="crcReason" rows="2" style="min-height:56px"></textarea></div>' : '');
+  $('#crConfirmFoot').innerHTML = '<button class="btn btn-secondary" onclick="Circle.closeConfirm()">Cancel</button><button class="btn ' + (o.danger ? 'btn-danger' : 'btn-primary') + '" onclick="Circle.confirmOk()">' + esc(o.ok) + '</button>';
+  $('#crConfirm').classList.remove('hidden');
+}
+function closeConfirm(e) {
+  if (e && e.target !== $('#crConfirm')) return;
+  $('#crConfirm').classList.add('hidden'); ui.confirm = null;
+}
+function confirmOk() {
+  const o = ui.confirm; if (!o) return;
+  const rs = $('#crcReason'), reason = rs ? rs.value.trim() : '';
+  closeConfirm();
+  o.onOk(reason);
+}
+const mClose = '<button class="btn btn-secondary" onclick="Circle.closeModal()">Close</button>';
+
+/* ───────────────────────── profile view / edit ───────────────────────── */
+function viewProfile(id) {
+  openModal({
+    title: ico('user') + ' Circle profile', live: true,
+    render() {
+      const m = mem(id), a = actor(), p = m.profile, f = firm(m.firmId), inC = inCircle(a.id, id), ok = eligible(id, a.firmId);
+      const body = '<div class="cr-card-head" style="gap:14px">' + avatar(m, 64) + '<div style="flex:1"><div style="font-size:18px;font-weight:700;color:var(--n900)">' + esc(m.name) + '</div><div class="cr-card-sub" style="font-size:13px">' + esc(m.designation) + '</div><div class="cr-card-firm" style="font-size:13px">' + ico('building') + esc(f.name) + ' · ' + esc(f.city) + '</div></div>' + availPill(p.avail) + '</div>' +
+        '<div class="cr-headline" style="font-size:14px">' + esc(p.headline) + '</div>' +
+        '<div><div class="cr-section-h" style="margin-top:0">About</div><div style="font-size:13px;color:var(--n600);line-height:1.6">' + esc(p.bio) + '</div></div>' +
+        '<div><div class="cr-section-h" style="margin-top:0">Skills & expertise</div>' + skillTags(p.skills, a.profile ? a.profile.skills : []) + '</div>' +
+        '<div class="cr-kpis" style="margin:0"><div class="cr-kpi"><div class="v">' + p.exp + '</div><div class="l">Years of experience</div></div><div class="cr-kpi"><div class="v">' + p.tasksDone + '</div><div class="l">Circle tasks completed</div></div><div class="cr-kpi"><div class="v">~' + p.respHours + 'h</div><div class="l">Typical reply time</div></div></div>' +
+        (inC ? '<div class="cr-info">' + ico('users') + '<div>In your <b>My Circle</b>' + ((S.myCircle[a.id].find(x => x.id === id) || {}).via === 'worked' ? ' — you have worked together before.' : '.') + '</div></div>' : '');
+      const foot = '<button class="btn btn-secondary" onclick="Circle.toggleCircle(\'' + id + '\')">' + (inC ? ico('x', 13) + 'Remove from My Circle' : ico('plus', 13) + 'Add to My Circle') + '</button>' +
+        '<button class="btn btn-secondary" ' + (ok ? '' : 'disabled') + ' onclick="Circle.message(\'' + id + '\')">' + ico('msg', 13) + 'Message</button>' +
+        '<button class="btn btn-primary" ' + (ok ? '' : 'disabled') + ' onclick="Circle.share(\'' + id + '\')">Share a requirement</button>';
+      return { body, foot };
+    }
+  });
+}
+function chipListHTML() {
+  return ui.draft.skills.map((s, i) => '<span class="cr-tag match">' + esc(s) + '<span class="x" role="button" aria-label="Remove ' + esc(s) + '" onclick="Circle.chipRemove(' + i + ')">×</span></span>').join('');
+}
+function chipsHTML() {
+  return '<span id="crpChipList" style="display:contents">' + chipListHTML() + '</span><input id="crpSkillIn" list="crSkillList" placeholder="Type a skill and press Enter" onkeydown="Circle.chipKey(event)" onblur="Circle.chipKey(event,true)" aria-label="Add skill">';
+}
+const SKILL_SUGGEST = () => [...new Set(S.members.reduce((s, m) => s.concat(m.profile.skills), []))].sort();
+function skillDatalist() { return '<datalist id="crSkillList">' + SKILL_SUGGEST().map(s => '<option value="' + esc(s) + '">').join('') + '</datalist>'; }
+function editProfile() {
+  const a = actor();
+  if (a.isSuper) return;
+  const p = a.profile;
+  ui.draft = { skills: p.skills.slice(), files: [] };
+  openModal({
+    title: ico('user') + ' My Circle profile', size: '',
+    render() {
+      return {
+        body: '<div class="cr-info">' + ico('eye') + '<div>This is what other Circle members see in the directory. It never includes your clients or firm data.</div></div>' +
+          '<div class="ct-field"><label>Headline <span>*</span></label><input class="ct-input" id="crfHead" value="' + esc(p.headline) + '" placeholder="e.g. GST litigation & appeals" maxlength="90"></div>' +
+          '<div class="ct-field"><label>About</label><textarea class="ct-input" id="crfBio" rows="4" placeholder="Describe your expertise, the work you take on and how you like to collaborate.">' + esc(p.bio) + '</textarea></div>' +
+          '<div class="ct-field"><label>Skills & expertise</label><div class="cr-chipbox" id="crpChips">' + chipsHTML() + '</div>' + skillDatalist() + '</div>' +
+          '<div class="ct-grid-2"><div class="ct-field"><label>Years of experience</label><input class="ct-input" id="crfExp" type="number" min="0" max="60" value="' + p.exp + '"></div>' +
+          '<div class="ct-field"><label>Availability</label><select class="ct-input" id="crfAvail">' + Object.keys(AVAIL).map(k => '<option value="' + k + '"' + (p.avail === k ? ' selected' : '') + '>' + AVAIL[k] + '</option>').join('') + '</select></div></div>' +
+          '<label style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--n700);cursor:pointer"><span class="cr-switch"><input type="checkbox" id="crfPub" ' + (p.published ? 'checked' : '') + '><i></i></span> Show my profile in the Circle directory</label>',
+        foot: '<button class="btn btn-secondary" onclick="Circle.closeModal()">Cancel</button><button class="btn btn-primary" onclick="Circle.saveProfile()">Save profile</button>'
+      };
+    }
+  });
+}
+function saveProfileForm() {
+  const a = actor(), head = $('#crfHead').value.trim();
+  if (!head) { $('#crfHead').classList.add('cr-input-err'); $('#crfHead').focus(); return; }
+  saveProfile(a.id, { headline: head, bio: $('#crfBio').value.trim(), skills: ui.draft.skills.slice(), exp: Math.max(0, parseInt($('#crfExp').value, 10) || 0), avail: $('#crfAvail').value, published: $('#crfPub').checked });
+  audit(a.name, 'Updated Circle profile');
+  closeModal(); toast('Circle profile saved'); commit();
+}
+
+/* ───────────────────────── post a requirement ───────────────────────── */
+function compose(preset) {
+  const a = actor();
+  if (a.isSuper || gate(a) !== 'ok') return;
+  closeModal();
+  ui.draft = Object.assign({ skills: [], files: [], audience: 'public', recipients: [] }, preset || {});
+  openModal({ title: ico('plus') + ' Post a requirement', size: 'wide', render: composerRender });
+}
+function composerRender() {
+  const a = actor(), d = ui.draft;
+  const ids = [...new Set(circleIds(a.id).concat(d.recipients || []))].filter(id => mem(id) && mem(id).firmId !== a.firmId);
+  const nCircle = circleIds(a.id).filter(id => eligible(id, a.firmId)).length;
+  const auds = [
+    ['public', 'globe', 'Public', 'Visible to every Circle member. Interested members respond and you choose who to assign.'],
+    ['circle', 'users', 'My Circle', 'Shared with everyone in your My Circle (' + plural(nCircle, 'member') + '). The first to accept is assigned the task.'],
+    ['selected', 'lock', 'Selected members', 'Private — shared only with the people you pick. The first to accept is assigned the task.']
+  ];
+  const showClient = a.firmId === MY_FIRM;
+  const body =
+    '<div class="ct-field"><label>Requirement title <span>*</span></label><input class="ct-input" id="crpTitle" placeholder="e.g. GST appeal drafting — demand order FY 2018-19" maxlength="120"></div>' +
+    '<div class="ct-grid-2"><div class="ct-field"><label>Category <span>*</span></label><select class="ct-input" id="crpCat"><option value="">Select category…</option>' + CATS.map(c => '<option>' + c + '</option>').join('') + '</select></div>' +
+    '<div class="ct-field"><label>Priority</label><select class="ct-input" id="crpPrio"><option>High</option><option>Critical</option><option selected>Medium</option><option>Low</option></select></div></div>' +
+    '<div class="ct-field"><label>Scope & instructions <span>*</span></label><textarea class="ct-input" id="crpDesc" rows="4" placeholder="What needs to be done, expected output, review rounds, tools or portals involved…"></textarea></div>' +
+    '<div class="ct-field"><label>Skills needed</label><div class="cr-chipbox" id="crpChips">' + chipsHTML() + '</div>' + skillDatalist() + '</div>' +
+    '<div class="ct-grid-3"><div class="ct-field"><label>Due date <span>*</span></label><input class="ct-input" type="date" id="crpDue" min="' + isoIn(0) + '" value="' + isoIn(7) + '"></div>' +
+    '<div class="ct-field"><label>Fee</label><select class="ct-input" id="crpFeeMode" onchange="Circle.feeMode()"><option value="fixed">Fixed fee</option><option value="quote">Open to quotes</option></select></div>' +
+    '<div class="ct-field" id="crpFeeWrap"><label>Amount (₹) <span>*</span></label><input class="ct-input" type="number" id="crpFee" min="0" step="500" placeholder="e.g. 25000"></div></div>' +
+    '<div class="ct-field"><label>Attachments</label><div class="cr-files" id="crpFiles">' + filesHTML() + '</div>' +
+    '<label class="btn btn-secondary cr-btn-sm" style="align-self:flex-start;cursor:pointer;margin-top:4px">' + ico('clip', 13) + 'Add files<input type="file" multiple hidden onchange="Circle.addFiles(this)"></label>' +
+    '<span style="font-size:11px;color:var(--n400)">Only the assigned member can open these — and only after assignment.</span></div>' +
+    '<div class="cr-section-h" style="margin:4px 0 -2px">Client details</div>' +
+    (showClient ? '<div class="ct-grid-2"><div class="ct-field"><label>Related client <span>(internal only)</span></label><select class="ct-input" id="crpClient" onchange="Circle.clientPick()"><option value="">None</option>' + CLIENTS.map(c => '<option value="' + c.code + '">' + esc(c.name) + '</option>').join('') + '</select></div>' : '<div class="ct-grid-2" style="grid-template-columns:1fr">') +
+    '<div class="ct-field"><label>Reference shown to Circle members</label><input class="ct-input" id="crpLabel" oninput="this.dataset.auto=\'0\'" placeholder="e.g. Mid-size manufacturer · Maharashtra" maxlength="80"></div></div>' +
+    '<div class="cr-info">' + ico('lock') + '<div>' + (showClient ? 'The related client is recorded in your Task Triage only. ' : '') + 'Circle members see the reference label above — never the client’s name, records or documents.</div></div>' +
+    '<div class="cr-section-h" style="margin:4px 0 -2px">Who can see this?</div>' +
+    '<div class="cr-aud">' + auds.map(x => '<label class="' + (d.audience === x[0] ? 'sel' : '') + '"><input type="radio" name="crpAud" value="' + x[0] + '" ' + (d.audience === x[0] ? 'checked' : '') + ' onchange="Circle.audPick()"><div><div class="t">' + ico(x[1]) + x[2] + '</div><div class="d">' + x[3] + '</div></div></label>').join('') + '</div>' +
+    '<div id="crpPickWrap" style="display:' + (d.audience === 'selected' ? 'block' : 'none') + '">' +
+    (ids.length ? '<div class="cr-pick" id="crpPick">' + ids.map(id => { const m = mem(id), ok = eligible(id, a.firmId); return '<label><input type="checkbox" value="' + id + '" ' + ((d.recipients || []).includes(id) ? 'checked' : '') + ' ' + (ok ? '' : 'disabled') + '>' + avatar(m, 26) + '<span style="flex:1"><b style="font-weight:600;color:var(--n900)">' + esc(m.name) + '</b> <span class="s">· ' + esc(firm(m.firmId).name) + (ok ? '' : ' · not active in Circle') + '</span></span>' + (ok ? availPill(m.profile.avail) : '') + '</label>'; }).join('') + '</div>' : '<div class="cr-info warn">' + ico('users') + '<div>Your My Circle is empty. Add professionals from the Directory first, or choose Public.</div></div>') + '</div>' +
+    '<div id="crpErr" class="cr-err"></div>';
+  return { body, foot: '<button class="btn btn-secondary" onclick="Circle.closeModal()">Cancel</button><button class="btn btn-primary" onclick="Circle.submitPost()">Post requirement</button>' };
+}
+function filesHTML() {
+  const f = ui.draft.files;
+  return f.map((x, i) => '<div class="cr-file">' + ico('file') + '<span class="nm">' + esc(x.name) + '</span><span class="sz">' + fmtSize(x.size) + '</span><button class="rm" onclick="Circle.rmFile(' + i + ')" aria-label="Remove ' + esc(x.name) + '">Remove</button></div>').join('');
+}
+function submitPost() {
+  const a = actor(), d = ui.draft, g = id => $('#' + id);
+  const fields = { title: g('crpTitle').value.trim(), cat: g('crpCat').value, desc: g('crpDesc').value.trim(), due: g('crpDue').value, mode: g('crpFeeMode').value, fee: parseInt(g('crpFee').value, 10) };
+  ['crpTitle', 'crpCat', 'crpDesc', 'crpDue', 'crpFee'].forEach(id => g(id).classList.remove('cr-input-err'));
+  let bad = null;
+  const flag = (id, msg) => { g(id).classList.add('cr-input-err'); if (!bad) { bad = msg; g(id).focus(); } };
+  if (!fields.title) flag('crpTitle', 'Add a title for the requirement.');
+  if (!fields.cat) flag('crpCat', 'Choose a category.');
+  if (!fields.desc) flag('crpDesc', 'Describe the scope so members can judge fit.');
+  if (!fields.due || fields.due < isoIn(0)) flag('crpDue', 'Pick a due date that is today or later.');
+  if (fields.mode === 'fixed' && !(fields.fee > 0)) flag('crpFee', 'Enter the fixed fee, or switch to “Open to quotes”.');
+  const aud = (document.querySelector('input[name=crpAud]:checked') || {}).value || 'public';
+  const rcp = [...document.querySelectorAll('#crpPick input:checked')].map(e => e.value);
+  if (!bad && aud === 'selected' && !rcp.length) bad = 'Select at least one member to share this with.';
+  if (!bad && aud === 'circle' && !circleIds(a.id).some(id => eligible(id, a.firmId))) bad = 'Your My Circle has no active members yet — add professionals first or choose Public.';
+  if (bad) { $('#crpErr').textContent = bad; return; }
+  const cl = g('crpClient') ? CLIENTS.find(c => c.code === g('crpClient').value) : null;
+  const r = postReq(a.id, {
+    title: fields.title, desc: fields.desc, cat: fields.cat, priority: g('crpPrio').value, skills: d.skills.slice(), deadline: fields.due,
+    fee: fields.mode === 'fixed' ? { mode: 'fixed', amount: fields.fee } : { mode: 'quote' },
+    attachments: d.files, audience: aud, recipients: rcp, clientId: cl ? cl.code : null, clientLabel: g('crpLabel').value.trim() || (cl ? cl.label : '')
+  });
+  closeModal();
+  ui.tab = 'posts';
+  toast('Requirement posted — ' + (aud === 'public' ? 'visible to the Circle' : 'shared with ' + plural(Object.keys(r.recipients).length, 'member')));
+  commit();
+  simulate(r);
+}
+
+/* ───────────────────────── requirement detail ───────────────────────── */
+function viewReq(id) {
+  const a0 = actor();
+  if (!getReq(id) || a0.isSuper) return;
+  openModal({
+    title: ico('brief') + ' Requirement', size: 'wide', live: true,
+    render() {
+      const r = getReq(id), a = actor();
+      if (!r) return { body: '<div class="cr-empty">This requirement is no longer available.</div>', foot: mClose };
+      const st = reqState(r, a), mine = st === 'mine', p = mem(r.postedBy), f = firm(r.firmId), du = dueInfo(r.deadline);
+      const files = canOpenFiles(r, a);
+      const cl = mine && r.clientId ? CLIENTS.find(c => c.code === r.clientId) : null;
+      let body = '<div><div class="cr-kv" style="margin-bottom:8px"><span class="badge neutral">' + esc(r.cat) + '</span>' + prioBadge(r.priority) + reqPill(r) + audPill(r) + (r.taskId ? '<span class="task-id-badge">' + esc(r.taskId) + '</span>' : '') + '</div>' +
+        '<div style="font-size:18px;font-weight:700;color:var(--n900);line-height:1.35">' + esc(r.title) + '</div></div>' +
+        '<div class="detail-grid" style="grid-template-columns:repeat(3,1fr)"><div class="detail-field"><label>Posted by</label><div class="df-val" style="font-size:13px">' + esc(p.name) + '<div style="font-size:11px;color:var(--n500)">' + esc(f.name) + '</div></div></div>' +
+        '<div class="detail-field"><label>Due</label><div class="df-val ' + (du.cls === 'overdue' ? 'danger' : '') + '" style="font-size:13px">' + du.text + '</div></div>' +
+        '<div class="detail-field"><label>Fee</label><div class="df-val" style="font-size:13px">' + feeText(r.fee) + '</div></div>' +
+        '<div class="detail-field"><label>Client</label><div class="df-val" style="font-size:13px">' + (cl ? esc(cl.name) + '<div style="font-size:11px;color:var(--n500)">Internal — shown to Circle as “' + esc(r.clientLabel) + '”</div>' : esc(r.clientLabel)) + '</div></div>' +
+        '<div class="detail-field"><label>Posted</label><div class="df-val" style="font-size:13px">' + ago(r.createdAt) + '</div></div>' +
+        '<div class="detail-field"><label>Skills</label><div class="df-val">' + skillTags(r.skills, a.profile ? a.profile.skills : []) + '</div></div></div>' +
+        '<div><div class="cr-section-h" style="margin-top:0">Scope & instructions</div><div style="font-size:13px;color:var(--n600);line-height:1.65">' + esc(r.desc) + '</div></div>' +
+        '<div><div class="cr-section-h" style="margin-top:0">Attachments (' + r.attachments.length + ')</div>' +
+        (r.attachments.length ? '<div class="cr-files">' + r.attachments.map(x => '<div class="cr-file' + (files ? '' : ' locked') + '">' + ico(files ? 'file' : 'lock') + '<span class="nm">' + esc(x.name) + '</span><span class="sz">' + fmtSize(x.size) + '</span>' + (files ? '<button onclick="Circle.download(\'' + esc(x.name) + '\')">' + ico('download', 12) + 'Download</button>' : '') + '</div>').join('') + '</div>' + (files ? '' : '<div style="font-size:11px;color:var(--n400);margin-top:6px">' + ico('lock', 11) + ' File access is limited to the assigned member once the task is assigned.</div>') : '<div style="font-size:12px;color:var(--n400)">No attachments.</div>') + '</div>';
+      if (mine) {
+        if (r.audience === 'public') {
+          const ints = r.interests.filter(i => i.status !== 'withdrawn');
+          body += '<div><div class="cr-section-h" style="margin-top:0">Interested members (' + ints.length + ')</div>' + (ints.length ? '<div style="display:grid;gap:10px">' + ints.map(i => {
+            const m = mem(i.memberId), pf = m.profile;
+            return '<div class="cr-interest' + (i.status === 'selected' ? ' sel' : '') + '"><div class="cr-person">' + avatar(m, 36) + '<div style="flex:1"><div class="n">' + esc(m.name) + ' <span style="font-weight:400;color:var(--n500)">· ' + esc(firm(m.firmId).name) + '</span></div><div class="s">' + esc(pf.headline) + ' · ' + pf.exp + ' yrs · ' + plural(pf.tasksDone, 'Circle task') + '</div></div>' + (i.quote ? '<span class="cr-pill blue">Quote ' + rupee(i.quote) + '</span>' : '') +
+              (i.status === 'selected' ? '<span class="cr-pill ok">Assigned</span>' : i.status === 'not_selected' ? '<span class="cr-pill off">Not selected</span>' : '') + '</div>' +
+              (i.note ? '<div class="note">' + esc(i.note) + '</div>' : '') +
+              '<div class="cr-actions"><button class="btn btn-secondary cr-btn-sm" onclick="Circle.chatWith(\'' + r.id + '\',\'' + m.id + '\')">' + ico('msg', 13) + 'Chat</button><button class="btn btn-secondary cr-btn-sm" onclick="Circle.viewProfile(\'' + m.id + '\')">View profile</button>' +
+              (r.status === 'open' && i.status === 'pending' ? '<button class="btn btn-primary cr-btn-sm" onclick="Circle.askAssign(\'' + r.id + '\',\'' + m.id + '\')">' + ico('check', 13) + 'Assign task</button>' : '') + '</div></div>';
+          }).join('') + '</div>' : '<div style="font-size:12px;color:var(--n400)">No one has expressed interest yet. You will be notified as responses arrive.</div>') + '</div>';
+        } else {
+          const ids = Object.keys(r.recipients);
+          const lbl = { pending: ['warn', 'Pending'], declined: ['off', 'Declined'], accepted: ['ok', 'Accepted'], unavailable: ['off', 'Unavailable'] };
+          body += '<div><div class="cr-section-h" style="margin-top:0">Shared with ' + plural(ids.length, 'member') + ' — first to accept gets the task</div><div class="cr-table-wrap"><table class="cr-table"><tbody>' + ids.map(i => {
+            const m = mem(i), s = lbl[r.recipients[i]];
+            return '<tr><td><div class="cr-person">' + avatar(m, 30) + '<div><div class="n">' + esc(m.name) + '</div><div class="s">' + esc(firm(m.firmId).name) + '</div></div></div></td><td style="text-align:right"><span class="cr-pill ' + s[0] + '">' + s[1] + '</span></td></tr>';
+          }).join('') + '</tbody></table></div></div>';
+        }
+        body += '<div><div class="cr-section-h" style="margin-top:0">Activity</div><div class="cr-timeline">' + r.log.slice().reverse().map(l => '<div class="cr-tl"><i></i><div><div class="t">' + esc(l.text) + '</div><div class="w">' + dtime(l.at) + '</div></div></div>').join('') + '</div></div>';
+      } else if (['can_interest', 'can_accept'].includes(st)) {
+        body += '<div class="cr-boundary"><h5>' + ico('shield') + ' If you take this task</h5><ul><li>You will see only this task and its attachments</li><li>No other client data, documents or tasks of ' + esc(f.name) + ' are accessible</li><li>Access ends when the task is closed or withdrawn</li></ul></div>';
+      }
+      let foot = '';
+      if (mine) {
+        foot = (r.assignedTo && LIVE.includes(r.status) || r.status === 'closed' ? '<button class="btn btn-primary" onclick="Circle.openTask(\'' + r.id + '\')">Open task</button>' : '') +
+          (!['closed', 'withdrawn'].includes(r.status) ? '<button class="btn btn-danger" onclick="Circle.askWithdraw(\'' + r.id + '\')">Withdraw requirement</button>' : '') + mClose;
+      } else foot = reqActions(r, a, st, true).replace(/event\.stopPropagation\(\);/g, '') + mClose;
+      return { body, foot };
+    }
+  });
+}
+function openInterest(id) {
+  const r = getReq(id);
+  openModal({
+    title: ico('check') + ' Express interest', size: 'narrow',
+    render() {
+      return {
+        body: '<div style="font-size:13px;color:var(--n600);line-height:1.5"><b style="color:var(--n900)">' + esc(r.title) + '</b><br>' + esc(firm(r.firmId).name) + ' · ' + feeText(r.fee) + '</div>' +
+          '<div class="ct-field"><label>Message to ' + esc(mem(r.postedBy).name) + ' <span>(optional)</span></label><textarea class="ct-input" id="criNote" rows="3" placeholder="Relevant experience, how you would approach it, when you can start…"></textarea></div>' +
+          '<div class="ct-field"><label>Your quote (₹) <span>' + (r.fee.mode === 'quote' ? '' : 'optional — leave blank to accept the listed fee') + '</span></label><input class="ct-input" id="criQuote" type="number" min="0" step="500" placeholder="' + (r.fee.mode === 'fixed' ? r.fee.amount : 'e.g. 40000') + '"></div>' +
+          '<div class="cr-info">' + ico('shield') + '<div>The requester decides who to assign. If you are chosen you will see only this task and its attachments.</div></div>',
+        foot: '<button class="btn btn-secondary" onclick="Circle.closeModal()">Cancel</button><button class="btn btn-primary" onclick="Circle.submitInterest(\'' + id + '\')">Send interest</button>'
+      };
+    }
+  });
+}
+
+/* ───────────────────────── simulated responses from other firms ───────────────────────── */
+function simulate(r) {
+  if (!S.sim) return;
+  const score = m => r.skills.filter(s => m.profile.skills.includes(s)).length * 2 + (m.profile.skills.join(' ').toLowerCase().includes(r.cat.toLowerCase()) ? 1 : 0) + (m.profile.avail === 'available' ? 1 : 0);
+  let cands = S.members.filter(m => eligible(m.id, r.firmId) && m.id !== meId() && m.profile.avail !== 'unavailable');
+  if (r.audience !== 'public') cands = cands.filter(m => r.recipients[m.id] === 'pending');
+  cands.sort((x, y) => score(y) - score(x));
+  if (r.audience === 'public') {
+    cands.slice(0, 2).forEach((c, i) => setTimeout(() => {
+      const rr = getReq(r.id);
+      if (!S.sim || !rr || rr.status !== 'open') return;
+      const quote = rr.fee.mode === 'fixed' ? Math.round(rr.fee.amount * (0.9 + i * 0.08) / 500) * 500 : null;
+      if (expressInterest(rr.id, c.id, 'I have handled similar ' + rr.cat + ' work and can start right away. Happy to discuss scope.', quote)) { commit(); toast(c.name + ' expressed interest'); }
+    }, 5000 + i * 6500));
+  } else if (cands.length) {
+    const c = cands[0];
+    setTimeout(() => {
+      const rr = getReq(r.id);
+      if (!S.sim || !rr || rr.status !== 'open') return;
+      if (acceptReq(rr.id, c.id).ok) { commit(); toast(c.name + ' accepted first — ' + rr.taskId + ' added to Task Triage'); }
+    }, 9000);
+  }
+}
+
+/* ───────────────────────── outsourced task screen ───────────────────────── */
+function renderTask() {
+  const main = $('#crTaskMain'), side = $('#crTaskSide');
+  const a = actor(), r = getReq(ui.taskId);
+  const keep = main.scrollTop;
+  keepFocus(() => {
+    if (!r || gate(a) !== 'ok' || !taskRole(a, r)) {
+      main.innerHTML = '<div class="cr-lockcard"><div class="cr-hero-mark">' + ico('lock') + '</div><h3>No access to this task</h3><p>Outsourced tasks are visible only to the requesting firm and the assigned member’s firm.</p><button class="btn btn-primary" onclick="nav(\'circle\',document.querySelector(\'[data-screen=circle]\'))">Back to Circle</button></div>';
+      side.innerHTML = ''; return;
+    }
+    const role = taskRole(a, r), v = outsiderView(r, a);
+    const reqM = mem(v.postedBy), asg = r.assignedTo ? mem(r.assignedTo) : null, reqF = firm(v.firmId), asgF = asg ? firm(asg.firmId) : null;
+    const du = dueInfo(v.deadline), st = ST[v.status];
+    const live = LIVE.includes(v.status), canUp = canUpdateTask(a, r);
+    const cl = role === 'requester' && r.clientId ? CLIENTS.find(c => c.code === r.clientId) : null;
+    const crumb = S.actorId === 'me'
+      ? '<span onclick="nav(\'triage\',document.querySelector(\'[data-screen=triage]\'))">Task Triage</span>'
+      : '<span onclick="Circle.tab(\'' + (role === 'requester' ? 'posts' : 'assigned') + '\');nav(\'circle\',document.querySelector(\'[data-screen=circle]\'))">Circle</span>';
+    const last = r.log.filter(l => ['progress', 'assigned', 'deliverable', 'changes'].includes(l.type)).slice(-1)[0];
+    const actions = role === 'requester'
+      ? (v.status === 'completed' ? '<button class="btn btn-primary" onclick="Circle.askClose(\'' + r.id + '\')">' + ico('check') + 'Confirm & close</button>' : '') +
+        (['review', 'completed'].includes(v.status) ? '<button class="btn btn-secondary" onclick="Circle.askChanges(\'' + r.id + '\')">Request changes</button>' : '') +
+        (live ? '<button class="btn btn-danger" onclick="Circle.askWithdraw(\'' + r.id + '\')">Withdraw</button>' : '')
+      : '';
+    let html = (S.actorId === 'me' ? '' : '<div class="cr-banner" style="margin:-24px -24px 18px">' + ico('eye', 15) + '<span>Viewing as <b>' + esc(a.name) + '</b> · ' + esc(firm(a.firmId).name) + ' (demo perspective)</span><button class="btn btn-secondary cr-btn-sm" onclick="Circle.setActor(\'me\')">Back to my view</button></div>') + '<div class="detail-header"><div class="detail-breadcrumb">' + crumb + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><span style="cursor:default;color:var(--n500)">' + esc(v.title) + '</span></div>' +
+      '<div class="detail-title-row"><div class="detail-title">' + esc(v.title) + '</div><div class="detail-actions"><button class="btn btn-secondary" onclick="Circle.viewReq(\'' + r.id + '\')">View requirement</button>' + actions + '</div></div>' +
+      '<div class="detail-meta-row"><span class="badge outsourced">' + ico('arrow') + ' Outsourced</span>' + prioBadge(v.priority) + '<span class="status-pill ' + (st.pill || 'ns') + '">' + (st.pillLabel || st.label) + '</span><span class="badge neutral">' + esc(v.cat) + '</span><span class="task-id-badge">' + esc(v.taskId) + '</span>' +
+      '<span class="cr-pill ind">' + (role === 'requester' ? 'Outsourced to ' + esc(asgF.name) : 'From ' + esc(reqF.name)) + '</span></div></div>';
+    html += '<div class="detail-section"><div class="detail-section-title">Progress</div><div class="cr-progress-card"><div class="cr-progress-top"><div><div class="pct" id="crPct">' + v.progress + '%</div><div class="lbl">' + (role === 'requester' ? 'Reported by ' + esc(asg.name) : 'Your reported progress') + '</div></div>' +
+      (last ? '<div class="lbl" style="text-align:right">Last update ' + ago(last.at) + '<br><span style="color:var(--n400)">' + esc(last.who) + '</span></div>' : '') + '</div><div class="cr-bigbar"><i style="width:' + v.progress + '%"></i></div>';
+    if (v.status === 'completed' && role === 'requester') html += '<div class="cr-info" style="margin-top:12px">' + ico('check') + '<div><b>' + esc(asg.name) + ' marked this task as completed.</b> Review the deliverables, then confirm to close the task — or request changes.</div></div>';
+    if (v.status === 'closed') html += '<div class="cr-info" style="margin-top:12px;background:var(--n50);border-color:var(--border);color:var(--n600)">' + ico('lock') + '<div>Task closed ' + (r.closedAt ? dtime(r.closedAt) : '') + '. Outsourced access has been revoked.</div></div>';
+    if (v.status === 'withdrawn') html += '<div class="cr-info warn" style="margin-top:12px">' + ico('ban') + '<div>This task was withdrawn by the requester. Outsourced access has been revoked.</div></div>';
+    if (canUp) {
+      html += '<div class="cr-update-form"><div class="row"><label style="font-size:12px;font-weight:600;color:var(--n600)">Status</label><select class="ct-input" id="crUpStatus" onchange="Circle.upStatus(this.value)">' +
+        [['assigned', 'Not started'], ['in_progress', 'In progress'], ['review', 'Submitted for review'], ['completed', 'Completed']].map(o => '<option value="' + o[0] + '"' + (v.status === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div>' +
+        '<div class="row"><label style="font-size:12px;font-weight:600;color:var(--n600)">Progress <b id="crUpPct" style="color:var(--p600)">' + v.progress + '%</b></label><input type="range" id="crUpRange" min="0" max="100" step="5" value="' + v.progress + '" oninput="Circle.rangeInput(this.value)" aria-label="Progress"></div>' +
+        '<div class="row"><label style="font-size:12px;font-weight:600;color:var(--n600)">Note</label><input class="ct-input" id="crUpNote" placeholder="What changed? (optional)"></div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" onclick="Circle.postUpdate()">Post update</button><label class="btn btn-secondary" style="cursor:pointer">' + ico('upload') + 'Upload deliverable<input type="file" hidden onchange="Circle.deliverable(this)"></label></div></div>';
+    }
+    html += '</div></div>';
+    html += '<div class="detail-section"><div class="detail-section-title">Task Overview</div><div class="detail-grid">' +
+      '<div class="detail-field"><label>Task ID</label><div class="df-val"><span class="task-id-badge" style="font-size:12px;padding:3px 10px">' + esc(v.taskId) + '</span></div></div>' +
+      '<div class="detail-field"><label>Requested by</label><div class="df-val">' + esc(reqM.name) + '<div style="font-size:11px;color:var(--n500)">' + esc(reqF.name) + '</div></div></div>' +
+      '<div class="detail-field"><label>' + (role === 'requester' ? 'Outsourced to' : 'Assigned to') + '</label><div class="df-val">' + esc(asg.name) + '<div style="font-size:11px;color:var(--n500)">' + esc(asgF.name) + '</div></div></div>' +
+      '<div class="detail-field"><label>Category</label><div class="df-val">' + esc(v.cat) + '</div></div>' +
+      '<div class="detail-field"><label>Due</label><div class="df-val ' + (du.cls === 'overdue' && live ? 'danger' : '') + '">' + du.text + '</div></div>' +
+      '<div class="detail-field"><label>Fee</label><div class="df-val">' + feeText(v.fee) + '</div></div>' +
+      '<div class="detail-field"><label>Client</label><div class="df-val">' + (cl ? esc(cl.name) + '<div style="font-size:11px;color:var(--n500)">Internal — Circle sees “' + esc(v.clientLabel) + '”</div>' : esc(v.clientLabel)) + '</div></div>' +
+      '<div class="detail-field"><label>Skills</label><div class="df-val">' + skillTags(v.skills) + '</div></div></div></div>';
+    html += '<div class="detail-section"><div class="detail-section-title">Scope & Instructions</div><div style="font-size:13px;color:var(--n600);line-height:1.65">' + esc(v.desc) + '</div></div>';
+    html += '<div class="detail-section"><div class="detail-section-title">Attachments & Deliverables</div>' +
+      (v.attachments.length ? '<div class="cr-files">' + v.attachments.map(x => '<div class="cr-file">' + ico('file') + '<span class="nm">' + esc(x.name) + '</span><span class="sz">' + fmtSize(x.size) + '</span><button onclick="Circle.download(\'' + esc(x.name) + '\')">' + ico('download', 12) + 'Download</button></div>').join('') + '</div>'
+        : '<div class="cr-file locked">' + ico('lock') + '<span class="nm">' + (v.attachmentCount ? (live ? 'No attachments' : 'Access to ' + plural(v.attachmentCount, 'attachment') + ' has been revoked') : 'No attachments') + '</span></div>') +
+      (v.deliverables.length ? '<div class="cr-section-h">Deliverables</div><div class="cr-files">' + v.deliverables.map(x => { const dl = role === 'requester' || live; return '<div class="cr-file' + (dl ? '' : ' locked') + '">' + ico(dl ? 'file' : 'lock') + '<span class="nm">' + esc(x.name) + '</span><span class="sz">' + fmtSize(x.size) + ' · ' + esc(mem(x.by).name) + ' · ' + ago(x.at) + '</span>' + (dl ? '<button onclick="Circle.download(\'' + esc(x.name) + '\')">' + ico('download', 12) + 'Download</button>' : '') + '</div>'; }).join('') + '</div>' : '') + '</div>';
+    let chat = '';
+    if (asg && (a.id === r.postedBy || a.id === r.assignedTo)) {
+      const other = a.id === r.postedBy ? asg : reqM;
+      const t = ensureThread(r.postedBy, r.assignedTo, r.id);
+      if (unreadIn(t, a.id)) { t.read[a.id] = t.msgs.length; save(); }
+      chat = '<div class="detail-section"><div class="detail-section-title">Chat with ' + esc(other.name) + '</div><div class="cr-chat-inline">' + chatPane(t, a, false) + '</div></div>';
+    } else {
+      chat = '<div class="detail-section"><div class="detail-section-title">Chat</div><div style="font-size:12px;color:var(--n400)">Chat is between ' + esc(reqM.name) + ' and ' + esc(asg.name) + '.</div></div>';
+    }
+    html += chat;
+    html += '<div class="detail-section"><div class="detail-section-title">Activity</div><div class="cr-timeline">' + r.log.slice().reverse().map(l => '<div class="cr-tl"><i></i><div><div class="t">' + esc(l.text) + '</div><div class="w">' + dtime(l.at) + '</div></div></div>').join('') + '</div></div>';
+    main.innerHTML = html;
+    const peer = (m, f, lbl) => '<div class="detail-side-section"><div class="dss-title">' + lbl + '</div><div class="cr-person-card">' + avatar(m, 38) + '<div><div class="n">' + esc(m.name) + '</div><div class="s">' + esc(m.designation) + ' · ' + esc(f.name) + '</div></div></div></div>';
+    const boundary = live
+      ? '<div class="cr-boundary"><h5>' + ico('shield') + ' ' + (role === 'requester' ? 'Data boundary' : 'Scoped access') + '</h5>' + (role === 'requester'
+        ? esc(asgF.name) + ' can see <b>only this task and its ' + plural(v.attachmentCount, 'attachment') + '</b>. No other clients, documents or tasks of ' + esc(reqF.name) + ' are exposed.'
+        : 'You can see <b>only this task and its ' + plural(v.attachmentCount, 'attachment') + '</b>. No other client data, documents or tasks of ' + esc(reqF.name) + ' are accessible to you.') + '<ul><li>Access ends when the task is closed or withdrawn</li><li>Client identity is shown as “' + esc(v.clientLabel) + '”</li></ul></div>'
+      : '<div class="cr-boundary revoked"><h5>' + ico('lock') + ' Access revoked</h5>' + (role === 'requester' ? esc(asgF.name) : 'You') + (role === 'requester' ? ' no longer has' : ' no longer have') + ' access to this task or its attachments.</div>';
+    side.innerHTML = peer(reqM, reqF, 'Requested by') + peer(asg, asgF, 'Assigned to') + '<div class="detail-side-section"><div class="dss-title">Key dates</div><div style="display:grid;gap:7px;font-size:12px;color:var(--n600)">' +
+      '<div style="display:flex;justify-content:space-between"><span>Posted</span><b>' + dtime(r.createdAt) + '</b></div>' + (r.assignedAt ? '<div style="display:flex;justify-content:space-between"><span>Assigned</span><b>' + dtime(r.assignedAt) + '</b></div>' : '') +
+      '<div style="display:flex;justify-content:space-between"><span>Due</span><b>' + dstr(v.deadline) + '</b></div>' + (r.completedAt ? '<div style="display:flex;justify-content:space-between"><span>Completed</span><b>' + dtime(r.completedAt) + '</b></div>' : '') +
+      (r.closedAt ? '<div style="display:flex;justify-content:space-between"><span>Closed</span><b>' + dtime(r.closedAt) + '</b></div>' : '') + '</div></div>' +
+      '<div class="detail-side-section">' + boundary + '</div>';
+    main.scrollTop = keep;
+    scrollMsgs();
+  });
+}
+
+/* ───────────────────────── notifications bell ───────────────────────── */
+function renderBell() {
+  const a = actor();
+  if (a.isSuper) return;
+  const n = S.notifs.filter(x => x.to === a.id && !x.read).length, dot = $('#crBellDot');
+  if (dot) { dot.style.display = n ? 'flex' : 'none'; dot.textContent = n; }
+  if (ui.bellOpen) fillBell();
+}
+function fillBell() {
+  const pop = $('#crPop');
+  pop.style.display = ui.bellOpen ? 'block' : 'none';
+  if (!ui.bellOpen) return;
+  const a = actor(), list = S.notifs.filter(n => n.to === a.id).slice(0, 15);
+  pop.innerHTML = '<div class="cr-pop-head"><span>Circle notifications</span><button onclick="Circle.markAllRead()">Mark all read</button></div>' +
+    (list.length ? list.map(n => '<div class="cr-pop-item ' + (n.read ? '' : 'unread') + '" onclick="Circle.bellGo(\'' + n.id + '\')">' + esc(n.text) + '<small>' + ago(n.at) + '</small></div>').join('') : '<div style="padding:24px;text-align:center;color:var(--n400);font-size:12px">You are all caught up.</div>');
+}
+function updateBadge() {
+  const b = document.getElementById('crNavBadge');
+  if (!b) return;
+  const me = mem(meId());
+  const n = gate(me) === 'ok' ? unreadFor(me.id) : 0;
+  b.style.display = n ? '' : 'none';
+  b.textContent = n;
+}
+// Re-render whatever Circle UI is currently on screen after a state change.
+function refreshViews() {
+  if (activeScreen('circle')) renderCircle();
+  else if (activeScreen('crtask')) renderTask();
+  if (ui.modal && ui.modal.live && !$('#crModal').classList.contains('hidden')) {
+    const box = $('#crModalBox'), sc = box.scrollTop;
+    fillModal();
+    box.scrollTop = sc;
+  }
+}
+function keepFocus(fn) {
+  const el = document.activeElement, id = el && el.id;
+  const val = id === 'crIn' ? el.value : null;
+  let s0 = null, s1 = null;
+  try { s0 = el.selectionStart; s1 = el.selectionEnd; } catch (e) { /* not a text field */ }
+  fn();
+  if (id) {
+    const n = document.getElementById(id);
+    if (n && !n.disabled) {
+      if (val != null) n.value = val;
+      n.focus();
+      try { if (s0 != null) n.setSelectionRange(s0, s1); } catch (e) { /* ignore */ }
+    }
+  }
+}
+
+/* ───────────────────────── Task Triage integration ───────────────────────── */
+// Outsourced tasks live in the existing Task Triage (list + kanban), for both sides of the hand-off:
+//   requester → "Outsourced to <assignee firm>" with progress/completion visible
+//   assignee  → "Outsourced from <originating firm>"
+function triageItems() {
+  return S.reqs.filter(r => r.assignedTo && r.status !== 'withdrawn').map(r => {
+    const asg = mem(r.assignedTo);
+    if (r.firmId === MY_FIRM) return { r, view: 'requester' };
+    if (asg && asg.firmId === MY_FIRM) return { r, view: 'assignee' };
+    return null;
+  }).filter(Boolean);
+}
+function triageParts(it) {
+  const r = it.r, asg = mem(r.assignedTo), otherFirm = it.view === 'requester' ? firm(asg.firmId) : firm(r.firmId);
+  const cl = it.view === 'requester' && r.clientId ? CLIENTS.find(c => c.code === r.clientId) : null;
+  const clientTxt = cl ? cl.name : r.clientLabel;
+  return { r, asg, otherFirm, clientTxt, du: dueInfo(r.deadline), st: ST[r.status], rel: it.view === 'requester' ? 'Outsourced to ' : 'Outsourced from ' };
+}
+function triageRow(it) {
+  const p = triageParts(it), r = p.r, tr = document.createElement('tr');
+  tr.setAttribute('data-cr', r.id);
+  tr.style.cursor = 'pointer';
+  tr.addEventListener('click', () => api.openTask(r.id, true));
+  tr.innerHTML =
+    '<td data-cell="taskid"><span class="task-id-badge">' + esc(r.taskId) + '</span></td>' +
+    '<td data-cell="task" data-filter-value="' + esc(p.otherFirm.name) + '" data-sort-value="' + esc(r.title) + '"><div class="tt-title" style="min-width:250px">' + esc(r.title) + '</div>' +
+    '<div class="tt-client">' + esc(p.clientTxt) + '</div><div class="tt-client" style="margin-top:4px"><span class="badge outsourced">Outsourced</span> <span class="cr-from">' + p.rel + esc(p.otherFirm.name) + '</span></div></td>' +
+    '<td data-cell="category" data-filter-value="' + esc(r.cat) + '"><span class="badge neutral">' + esc(r.cat) + '</span></td>' +
+    '<td data-cell="priority" data-filter-value="' + esc(r.priority) + '" data-sort-value="' + PRIO[r.priority] + '"><span class="priority-dot ' + PRIO_CLS[r.priority] + '">' + esc(r.priority) + '</span></td>' +
+    '<td data-cell="deadline" data-filter-value="' + esc(p.du.text) + '" data-sort-value="' + r.deadline.slice(5) + '"><span class="due-date ' + p.du.cls + '">' + esc(p.du.text) + '</span></td>' +
+    '<td data-cell="cost" data-filter-value="—" data-sort-value="0"><span class="cost-cell">—</span></td>' +
+    '<td data-cell="chargeable" data-filter-value="Outsourced"><span class="chargeable-badge yes" style="background:rgba(143,144,218,.12);color:#5E5FB8">' + (r.fee.mode === 'fixed' ? rupee(r.fee.amount) : 'Quote') + (it.view === 'requester' ? ' fee' : ' to earn') + '</span></td>' +
+    '<td data-cell="source" data-filter-value="Circle"><span class="msg-src circle">◎ Circle</span></td>' +
+    '<td data-cell="assigned" data-filter-value="' + esc(p.asg.name) + '"><div class="assignee-cell"><div class="sm-av" style="background:' + GRADS[p.asg.g % GRADS.length] + ';color:#fff;width:24px;height:24px;font-size:8px;">' + esc(p.asg.ini) + '</div><div><span class="assignee-name">' + esc(p.asg.name) + '</span>' + (it.view === 'requester' ? '<div style="font-size:10px;color:var(--n400)">' + esc(p.otherFirm.name) + '</div>' : '') + '</div></div></td>' +
+    '<td data-cell="status" data-filter-value="' + esc(p.st.pillLabel) + '"><span class="status-pill ' + p.st.pill + '">' + esc(p.st.pillLabel) + '</span>' +
+    '<div class="cr-mini-prog"><div class="prog-bar"><div class="prog-fill ok" style="width:' + r.progress + '%"></div></div><span>' + r.progress + '%</span></div></td>';
+  return tr;
+}
+function kanbanCard(it) {
+  const p = triageParts(it), r = p.r, div = document.createElement('div');
+  div.className = 'k-card'; div.setAttribute('data-cr', r.id);
+  div.addEventListener('click', () => api.openTask(r.id, true));
+  div.innerHTML = '<div class="k-card-tags"><span class="badge outsourced">Outsourced</span>' + prioBadge(r.priority) + '<span class="badge neutral">' + esc(r.cat) + '</span></div>' +
+    '<div class="k-card-title">' + esc(r.title) + '</div><div class="k-card-client">' + esc(p.clientTxt) + '<br><span class="cr-from" style="color:#5E5FB8;font-weight:500">' + p.rel + esc(p.otherFirm.name) + '</span></div>' +
+    '<div class="cr-mini-prog"><div class="prog-bar"><div class="prog-fill ok" style="width:' + r.progress + '%"></div></div><span>' + r.progress + '%</span></div>' +
+    '<div class="k-card-foot"><span class="k-card-due ' + p.du.cls + '">' + ico('cal') + dstr(r.deadline) + '</span><div class="sm-av" style="background:' + GRADS[p.asg.g % GRADS.length] + ';color:#fff;width:22px;height:22px;font-size:8px;">' + esc(p.asg.ini) + '</div></div>';
+  return div;
+}
+function syncTriage() {
+  const items = triageItems(), table = document.getElementById('dtTasks');
+  if (table) {
+    const rows = items.map(triageRow);
+    if (table._dtReplaceRows) table._dtReplaceRows(tr => tr.hasAttribute('data-cr'), rows);
+    else {
+      const tb = table.querySelector('tbody');
+      if (tb) { tb.querySelectorAll('tr[data-cr]').forEach(x => x.remove()); rows.reverse().forEach(x => tb.insertBefore(x, tb.firstChild)); }
+    }
+  }
+  const cols = [...document.querySelectorAll('#kanbanView .kanban-col')];
+  if (cols.length === 4) {
+    cols.forEach(c => c.querySelectorAll('.k-card[data-cr]').forEach(x => x.remove()));
+    const idx = { assigned: 0, in_progress: 1, review: 2, completed: 3, closed: 3 };
+    items.slice().reverse().forEach(it => {
+      const box = cols[idx[it.r.status]].querySelector('.kanban-cards');
+      if (box) box.insertBefore(kanbanCard(it), box.firstChild);
+    });
+    cols.forEach(c => { const n = c.querySelector('.kc-count'); if (n) n.textContent = c.querySelectorAll('.k-card').length; });
+  }
+}
+
+/* ───────────────────────── public API (inline handlers) ───────────────────────── */
+const back = () => nav('circle', document.querySelector('[data-screen=circle]'));
+const api = {
+  tab(id) { ui.tab = id; ui.bellOpen = false; renderCircle(); },
+  setActor(v) {
+    S.actorId = v; ui.tab = null; ui.tid = null; ui.bellOpen = false; closeModal(); closeConfirm(); save();
+    if (activeScreen('crtask')) back(); else renderCircle();
+  },
+  setSim(on) { S.sim = !!on; save(); },
+  resetDemo() {
+    confirmBox({
+      title: 'Reset Circle demo data?', ok: 'Reset', danger: true,
+      body: '<div style="font-size:13px;color:var(--n600);line-height:1.55">This clears everything you created in Circle — enrolment, access grants, requirements, chats and outsourced tasks — and restores the sample data.</div>',
+      onOk() { const sim = S.sim; S = seed(); S.sim = sim; ui.tab = null; ui.tid = null; ui.taskId = null; closeModal(); save(); if (activeScreen('crtask')) back(); else renderCircle(); toast('Circle demo data reset'); }
+    });
+  },
+  /* bell */
+  toggleBell(e) { e.stopPropagation(); ui.bellOpen = !ui.bellOpen; fillBell(); },
+  markAllRead() { const a = actor(); S.notifs.forEach(n => { if (n.to === a.id) n.read = true; }); commit(); },
+  bellGo(id) {
+    const n = S.notifs.find(x => x.id === id); if (!n) return;
+    n.read = true; ui.bellOpen = false; save();
+    const g = n.go; if (!g) { renderCircle(); return; }
+    if (g.type === 'tab') { ui.tab = g.id; renderCircle(); }
+    else if (g.type === 'req') { renderCircle(); viewReq(g.id); }
+    else if (g.type === 'task') { renderCircle(); api.openTask(g.id); }
+    fillBell();
+  },
+  /* enrolment & access */
+  enroll() { const a = actor(); if (enrollFirm(a.id)) { ui.tab = 'access'; toast(firm(a.firmId).name + ' enrolled in Circle'); commit(); } },
+  nudgeEnroll() { nudgeEnroll(actor().id); toast('Your Managing Partner has been notified'); commit(); },
+  requestAccess() { if (requestAccess(actor().id)) toast('Access request sent'); commit(); },
+  toggleAccess(id, on) { if (setAccess(actor().id, id, on)) toast((on ? 'Circle access granted to ' : 'Circle access removed for ') + mem(id).name); commit(); },
+  decideAccess(qid, approve) {
+    const q = S.accessReqs.find(x => x.id === qid); if (!q) return;
+    if (approve) { setAccess(actor().id, q.memberId, true); toast('Access granted to ' + mem(q.memberId).name); }
+    else { q.status = 'declined'; notify(q.memberId, actor().name + ' declined your Circle access request', null); audit(actor().name, 'Declined Circle access request — ' + mem(q.memberId).name); toast('Request declined'); }
+    commit();
+  },
+  /* filters */
+  dirFilter() { ui.dir = { q: $('#crDirQ').value, skill: $('#crDirSkill').value, avail: $('#crDirAvail').value, firm: $('#crDirFirm').value }; $('#crDirGrid').innerHTML = dirCards(actor()); },
+  boardSeg(s) { ui.board.seg = s; renderCircle(); },
+  boardFilter() { ui.board.q = $('#crBoardQ').value; ui.board.cat = $('#crBoardCat').value; $('#crBoardGrid').innerHTML = boardCards(actor()); },
+  saFilter() { ui.sa = { q: $('#crSaQ').value, firm: $('#crSaFirm').value, status: $('#crSaStatus').value }; $('#crSaTable').innerHTML = saTable(); },
+  /* profiles & My Circle */
+  viewProfile, editProfile, saveProfile: saveProfileForm,
+  toggleCircle(id) { const added = toggleCircleMember(actor().id, id); toast(added ? mem(id).name + ' added to My Circle' : mem(id).name + ' removed from My Circle'); commit(); },
+  share(id) { compose({ audience: 'selected', recipients: [id] }); },
+  message(id) { const a = actor(); startDirect(a, id); closeModal(); ui.tab = 'messages'; commit(); },
+  /* requirements */
+  compose, viewReq,
+  interest(id) { openInterest(id); },
+  submitInterest(id) {
+    const a = actor(), ok = expressInterest(id, a.id, $('#criNote').value.trim(), parseInt($('#criQuote').value, 10) || null);
+    closeModal(); toast(ok ? 'Interest sent to ' + mem(getReq(id).postedBy).name : 'Could not send interest — this requirement may have been assigned'); commit();
+  },
+  withdrawInterest(id) { withdrawInterest(id, actor().id); toast('Interest withdrawn'); commit(); },
+  decline(id) { declineReq(id, actor().id); toast('Declined'); commit(); },
+  askAccept(id) {
+    const r = getReq(id), a = actor();
+    confirmBox({
+      title: 'Accept this task?', ok: 'Accept task',
+      body: '<div style="font-size:13px;color:var(--n600);line-height:1.55"><b style="color:var(--n900)">' + esc(r.title) + '</b><br>' + esc(firm(r.firmId).name) + ' · ' + feeText(r.fee) + '</div>' + boundaryBox('to', '') +
+        (r.audience !== 'public' ? '<div class="cr-info warn">' + ico('clock') + '<div>This was shared with several members. <b>The first to accept gets the task</b>; it then becomes unavailable to everyone else.</div></div>' : ''),
+      onOk() {
+        const res = acceptReq(id, a.id), rr = getReq(id);
+        closeModal();
+        toast(res.ok ? 'Task ' + rr.taskId + ' accepted — added to Task Triage' : res.reason === 'taken' ? 'Too late — another member accepted this first' : 'You can no longer accept this requirement');
+        commit();
+      }
+    });
+  },
+  askAssign(rid, mid) {
+    const r = getReq(rid), m = mem(mid);
+    confirmBox({
+      title: 'Assign this task to ' + esc(m.name) + '?', ok: 'Assign task',
+      body: '<div style="font-size:13px;color:var(--n600);line-height:1.55">' + esc(m.name) + ' (' + esc(firm(m.firmId).name) + ') will get access to <b>only this task and its ' + plural(r.attachments.length, 'attachment') + '</b>. Other interested members will be told the requirement is no longer available.</div>',
+      onOk() { if (assignInterest(rid, mid)) { toast('Assigned to ' + m.name + ' — task ' + getReq(rid).taskId + ' added to Task Triage'); } commit(); }
+    });
+  },
+  chatWith(rid, mid) {
+    const r = getReq(rid), a = actor(), t = ensureThread(a.id, mid, rid);
+    if (!t.msgs.length) addMsg(t, null, 'Conversation about “' + r.title + '”. Attachments stay private until the task is assigned.', true);
+    ui.tid = t.id; closeModal(); ui.tab = 'messages'; commit();
+  },
+  /* composer */
+  audPick() {
+    const v = document.querySelector('input[name=crpAud]:checked').value; ui.draft.audience = v;
+    document.querySelectorAll('.cr-aud label').forEach(l => l.classList.toggle('sel', l.querySelector('input').checked));
+    $('#crpPickWrap').style.display = v === 'selected' ? 'block' : 'none';
+  },
+  chipKey(e, blur) {
+    const el = e.target; if (!el || !ui.draft) return;
+    const redraw = () => { const l = $('#crpChipList'); if (l) l.innerHTML = chipListHTML(); };
+    const add = () => { const v = el.value.replace(/,/g, '').trim(); el.value = ''; if (v && !ui.draft.skills.includes(v)) ui.draft.skills.push(v); redraw(); };
+    if (blur === true) { if (el.value.trim()) add(); return; }
+    if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); add(); }
+    else if (e.key === 'Backspace' && !el.value && ui.draft.skills.length) { ui.draft.skills.pop(); redraw(); }
+  },
+  chipRemove(i) { ui.draft.skills.splice(i, 1); const l = $('#crpChipList'); if (l) l.innerHTML = chipListHTML(); },
+  addFiles(input) { [...input.files].forEach(f => ui.draft.files.push({ name: f.name, size: f.size })); input.value = ''; $('#crpFiles').innerHTML = filesHTML(); },
+  rmFile(i) { ui.draft.files.splice(i, 1); $('#crpFiles').innerHTML = filesHTML(); },
+  feeMode() { $('#crpFeeWrap').style.display = $('#crpFeeMode').value === 'fixed' ? '' : 'none'; },
+  clientPick() { const c = CLIENTS.find(x => x.code === $('#crpClient').value), l = $('#crpLabel'); if (l && (!l.value || l.dataset.auto === '1')) { l.value = c ? c.label : ''; l.dataset.auto = '1'; } },
+  submitPost,
+  /* modals */
+  closeModal, closeConfirm, confirmOk,
+  /* chat */
+  openThread(id) { ui.tid = id; renderCircle(); },
+  send() {
+    const el = $('#crIn'), pane = $('.cr-chatpane');
+    if (!el || !pane || !el.value.trim()) return;
+    const text = el.value; el.value = '';
+    sendMsg(pane.dataset.tid, actor().id, text);
+  },
+  chatKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); api.send(); } },
+  /* outsourced task */
+  openTask(id, fromTriage) {
+    if (fromTriage) S.actorId = 'me'; // Task Triage always belongs to the signed-in user
+    const a = actor(), r = getReq(id);
+    if (!r) return;
+    if (gate(a) !== 'ok') { toast('Circle access is required to open outsourced tasks'); return; }
+    if (!taskRole(a, r)) { toast('You do not have access to this task'); return; }
+    ui.taskId = id; closeModal(); ui.bellOpen = false;
+    nav('crtask', S.actorId === 'me' ? document.querySelector('[data-screen=triage]') : null);
+  },
+  upStatus(v) {
+    const rg = $('#crUpRange'), cur = parseInt(rg.value, 10);
+    const val = v === 'assigned' ? 0 : v === 'in_progress' ? Math.min(Math.max(cur, 10), 85) : v === 'review' ? Math.max(cur, 90) : 100;
+    rg.value = val; $('#crUpPct').textContent = val + '%';
+  },
+  rangeInput(v) {
+    $('#crUpPct').textContent = v + '%';
+    const sel = $('#crUpStatus'), n = parseInt(v, 10);
+    if (n > 0 && sel.value === 'assigned') sel.value = 'in_progress';
+    if (n < 100 && sel.value === 'completed') sel.value = 'in_progress';
+    if (n === 100) sel.value = 'completed';
+  },
+  postUpdate() {
+    const a = actor();
+    if (updateProgress(ui.taskId, a.id, { status: $('#crUpStatus').value, progress: parseInt($('#crUpRange').value, 10), note: $('#crUpNote').value.trim() })) { toast('Progress update posted — visible to ' + mem(getReq(ui.taskId).postedBy).name); commit(); }
+  },
+  deliverable(input) {
+    const f = input.files[0];
+    if (f && addDeliverable(ui.taskId, actor().id, { name: f.name, size: f.size })) { toast('Deliverable uploaded'); commit(); }
+    input.value = '';
+  },
+  askChanges(id) {
+    confirmBox({
+      title: 'Request changes?', ok: 'Request changes', reason: 'What needs to change?',
+      body: '<div style="font-size:13px;color:var(--n600);line-height:1.55">The task goes back to <b>In progress</b> and the assignee is notified.</div>',
+      onOk(note) { if (requestChanges(id, actor().id, note)) toast('Changes requested'); commit(); }
+    });
+  },
+  askClose(id) {
+    confirmBox({
+      title: 'Confirm completion and close?', ok: 'Confirm & close',
+      body: '<div style="font-size:13px;color:var(--n600);line-height:1.55">Closing the task <b>revokes the assignee’s access</b> to the task and its attachments. You can still see the full history.</div>',
+      onOk() { if (closeTask(id, actor().id)) toast('Task closed — outsourced access revoked'); commit(); }
+    });
+  },
+  askWithdraw(id) {
+    const r = getReq(id);
+    confirmBox({
+      title: r.assignedTo ? 'Withdraw this outsourced task?' : 'Withdraw this requirement?', ok: 'Withdraw', danger: true,
+      body: '<div style="font-size:13px;color:var(--n600);line-height:1.55">' + (r.assignedTo ? 'The assignee loses access immediately and the task is removed from both Task Triage views.' : 'It is removed from the Circle for everyone it was shared with.') + '</div>',
+      onOk() { if (withdrawReq(id, actor().id)) { toast('Requirement withdrawn'); } closeModal(); if (activeScreen('crtask') && !getReq(id).assignedTo) back(); commit(); }
+    });
+  },
+  download(name) { toast('Downloading “' + name + '” (demo — no file data is stored)'); },
+  /* Finaira Super Admin */
+  saAct(id, status) {
+    const m = mem(id), verbs = { restricted: 'Restrict', removed: 'Remove', active: m.status === 'removed' ? 'Reinstate' : 'Restore' };
+    const consequences = {
+      restricted: m.name + ' will lose access to browse, post, respond and chat. Existing assigned tasks continue.',
+      removed: m.name + ' is removed from Circle: profile hidden, interest withdrawn, removed from every My Circle list. Active outsourced tasks are returned to the requester.',
+      active: m.name + ' regains their previous Circle access.'
+    };
+    confirmBox({
+      title: verbs[status] + ' ' + esc(m.name) + '?', ok: verbs[status], danger: status !== 'active', reason: status === 'active' ? '' : 'Reason',
+      body: '<div style="font-size:13px;color:var(--n600);line-height:1.55">' + esc(firm(m.firmId).name) + '<br>' + esc(consequences[status]) + '</div>',
+      onOk(reason) { adminSetStatus('super', id, status, reason); toast(m.name + ' — ' + (status === 'active' ? 'restored' : status)); commit(); }
+    });
+  },
+  _debug() { return S; }
+};
+
+/* ───────────────────────── app hooks ───────────────────────── */
+screenTitles.circle = 'Finaira Circle';
+screenTitles.crtask = 'Outsourced Task';
+
+const _navPrev = window.nav;
+window.nav = function (id, el) {
+  _navPrev(id, el);
+  if (id === 'circle') { renderCircle(); updateBadge(); }
+  if (id === 'crtask') renderTask();
+  if (id !== 'circle' && ui.bellOpen) { ui.bellOpen = false; fillBell(); }
+};
+const _roleSwitchPrev = window.switchRole;
+window.switchRole = function (role, btn) {
+  _roleSwitchPrev(role, btn);
+  closeModal(); closeConfirm();
+  if (S.actorId === 'me') {
+    ui.tab = null; ui.tid = null;
+    if (activeScreen('circle')) renderCircle();
+    else if (activeScreen('crtask')) {
+      const a = actor(), r = getReq(ui.taskId);
+      if (r && gate(a) === 'ok' && taskRole(a, r)) renderTask(); else back();
+    }
+  }
+  updateBadge();
+};
+if (typeof _cmdItems !== 'undefined') {
+  const at = _cmdItems.findIndex(x => x.label === 'Finances');
+  _cmdItems.splice(at < 0 ? _cmdItems.length : at + 1, 0, { type: 'nav', label: 'Finaira Circle', sub: 'Navigate', icon: P.logo, action: () => back() });
+  const aa = _cmdItems.findIndex(x => x.label === 'Create New Task');
+  _cmdItems.splice(aa < 0 ? _cmdItems.length : aa + 1, 0, { type: 'action', label: 'Post a Circle requirement', sub: 'Action', icon: P.plus, action: () => { back(); setTimeout(() => api.compose(), 60); } });
+}
+document.addEventListener('click', e => {
+  if (ui.bellOpen && !e.target.closest('#crPop') && !e.target.closest('.cr-bell')) { ui.bellOpen = false; fillBell(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('#crConfirm').classList.contains('hidden')) closeConfirm();
+  else if (!$('#crModal').classList.contains('hidden')) closeModal();
+  else if (ui.bellOpen) { ui.bellOpen = false; fillBell(); }
+});
+function boot() { syncTriage(); updateBadge(); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+window.Circle = api;
+
+    })();
 
   </script>
 </body>
